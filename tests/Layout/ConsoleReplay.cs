@@ -55,7 +55,7 @@ static class ConsoleReplay
         Directory.CreateDirectory(Path.GetDirectoryName(marker)!);
         File.WriteAllText(marker, "");
         settings.SampleMode = true;
-        // The reported Gaming profile had all five starters enabled.
+        // Exercise every starter, including the normally inactive commands.
         settings.Current.Enabled.UnionWith(settings.Scripts.Select(s => s.Id));
         settings.Save();
         var window = new MainWindow(settings, true);
@@ -72,7 +72,7 @@ static class ConsoleReplay
                 window.ConsoleProfile.SelectedItem as string != profile || settings.Current.Name != profile ||
                 window.ProfilePicker.SelectedIndex != settings.Active || window.BindingProfile.SelectedIndex != settings.Active)
                 throw new Exception($"Wrong replay context or missing clips for {profile}. {window.Status.Text}");
-            var expected = settings.Scripts.Where(s => profile == "Gaming" || s.Name == "Pause").ToArray();
+            var expected = settings.Scripts.Where(s => profile == "Gaming" || s.Name is "Pause" or "Take Screenshot").ToArray();
             if (!window.ConsolePhrases.Children.Cast<Border>().Select(tag => ((TextBlock)tag.Child!).Text)
                 .SequenceEqual(expected.Select(s => s.Pattern))) throw new Exception("Incorrect displayed vocabulary.");
             int matches = 0;

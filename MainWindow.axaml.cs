@@ -180,6 +180,7 @@ public partial class MainWindow : Window
             ("delay(300)", "Wait for the given number of milliseconds."),
             ("hold(\"Space\", 700)", "Hold, then release the key automatically."),
             ("chord(\"Ctrl\", \"Shift\", \"S\")", "Press together and release in reverse order."),
+            ("screenshot()", "Save a timestamped PNG of the screen to your Desktop."),
             ("lock_windows()", "Lock the Windows session and stop the sequence."),
             ("run(\"notepad.exe\", \"notes.txt\")", "Launch a program with separate arguments. Requires permission."),
             ("for i = 1, 3 do tap(\"A\") end", "Repeat a group of actions with a loop.") })
@@ -495,14 +496,20 @@ public partial class MainWindow : Window
                     Report(text);
                 }), sample ? null : async (hit, token) =>
                 {
-                    Post(() => ShowMatch(hit));
                     var steps = Macros.Plan(hit, token, bindings);
                     if (preview)
                     {
+                        Post(() => ShowMatch(hit));
                         var plan = Macros.Describe(steps);
                         Post(() => Report("Preview  ·  " + plan));
                     }
-                    else await Macros.Execute(steps, token);
+                    else
+                    {
+                        // Capture before the notification can appear in the picture.
+                        var execution = Macros.Execute(steps, token);
+                        Post(() => ShowMatch(hit));
+                        await execution;
+                    }
                 }, source.Token, sample ? result => Post(() => LogRecognition(result)) : null, microphone);
             }
             catch (OperationCanceledException) when (source.IsCancellationRequested) { }

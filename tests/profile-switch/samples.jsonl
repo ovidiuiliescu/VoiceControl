@@ -8,3 +8,5 @@
 {"file":"ljspeech-terminate-this-app.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Terminate this app","expected":{"command":"terminate-this-app","args":{}}}
 {"file":"ljspeech-lock-this-device.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Lock this device","expected":{"command":"lock-this-device","args":{}}}
 {"file":"../leading-words/ljspeech-pause.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Pause","expected":{"command":"pause","args":{}}}
+{"file":"bryce-take-screenshot.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"Take screenshot","expected":{"command":"take-screenshot","args":{}}}
+{"file":"ljspeech-take-screenshot.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Take screenshot","expected":{"command":"take-screenshot","args":{}}}

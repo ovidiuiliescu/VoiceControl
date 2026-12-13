@@ -24,6 +24,8 @@ The listener owns the decoder and awaits asynchronous disposal before another li
 
 Sample mode routes recognition events directly to an in-memory console. It never supplies an action callback to the listener. Preview and live modes use the same MoonSharp interpreter. The interpreter yields batches of actions and checks cancellation between slices. This keeps long loops responsive without a duration or step limit. Live actions can have effects before a later step fails. Native input is isolated in the keyboard adapter. Program launches require a per-script grant and use separate arguments. The restricted interpreter is intended for user-authored scripts, not as a security boundary for hostile code.
 
+Screen capture is a dedicated live action. Lua can request one screenshot at a time. The platform adapter selects a display and writes a new PNG to the OS Desktop folder. Lua cannot select a path or read pixels. No shell, clipboard, background polling or program-launch grant is involved. The bundled script captures before its own recognition overlay appears.
+
 The optional overlay is a non-activating desktop window driven by successful matches in all three modes. It displays the expanded matched phrase and arguments without exposing preceding conversation. It reports recognition independently of Lua execution and never changes the input target. Visibility, placement, size and duration are device preferences. Preview and actual matches share the same rendering and timing logic.
 
 ## Library and portability

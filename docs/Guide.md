@@ -18,7 +18,7 @@ Use **Dry run** in the script editor to check a typed phrase against unsaved edi
 
 The **Active profile** picker on Console changes the profile across the app and stays in Sample mode. **Enabled commands** shows the phrases for that profile, including number ranges. Use **Scripts** to enable or disable commands. Each Console row keeps the profile that was active when the phrase was heard.
 
-Vosk uses a vocabulary built from enabled commands. It can return **Unrecognized speech** for words it cannot identify, including commands from another profile. For example, the default Desktop profile recognizes “Pause” while Gaming also recognizes “Quick save” and “Quick load”. Check the list before changing microphones or models.
+Vosk uses a vocabulary built from enabled commands. It can return **Unrecognized speech** for words it cannot identify, including commands from another profile. For example, the default Desktop profile recognizes “Pause” and “Take screenshot” while Gaming also recognizes “Quick save” and “Quick load”. Check the list before changing microphones or models.
 
 ## Choose a microphone
 
@@ -42,7 +42,15 @@ All profiles share one library. Enable scripts separately for each profile. New 
 
 **Profiles → Allow words before commands in all profiles** is on by default. “This is quick save” matches “Quick save”. The longest complete command at the end wins. Extra words after the command prevent a match. Leading words include negations, so “don't quick save” also matches. Turn this off to require the whole phrase. The five-second limit includes the lead-in.
 
-Gaming starts with **Quick Save** (F5), **Quick Load** (F9) and **Pause** (Escape). Desktop starts with **Pause** bound to the keyboard Pause key (F15 on macOS). Say “Pause” to send that key to the focused app. VoiceControl keeps listening. Change `binding_pause_key` in **Bindings** for a different shortcut.
+Gaming starts with **Quick Save** (F5), **Quick Load** (F9), **Pause** (Escape) and **Take Screenshot**. Desktop starts with **Take Screenshot** and **Pause** bound to the keyboard Pause key (F15 on macOS). Say “Pause” to send that key to the focused app. VoiceControl keeps listening. Change `binding_pause_key` in **Bindings** for a different shortcut.
+
+Say **“Take screenshot”** in **Live actions** to save a timestamped PNG such as `VoiceControl 2026-12-13 18-22-07-1234567.png` on your Desktop. The bundled script calls `screenshot()` with no arguments. Sample mode, previews, dry runs and agent checks never capture the screen. Anything visible on that display may appear in the picture. Your Desktop may sync to cloud storage through your OS settings.
+
+- Windows captures the display containing the foreground app. Try borderless windowed mode if an exclusive fullscreen game produces a black image.
+- macOS captures the main display and may ask for Screen Recording permission.
+- Linux captures the display under the pointer in an X11 session with XRandR 1.5. Wayland capture is unavailable.
+
+The 0.8.2 upgrade adds the command once to Gaming and Desktop. It leaves custom profiles and existing commands with the same name, phrase or filename alone. You can turn it off in **Scripts** for each profile.
 
 Upgrading from 0.4 adds Pause once to Gaming and Desktop, leaving custom profiles unchanged. An existing Pause command, `pause.lua` file or `binding_pause_key` binding takes precedence. You can disable or delete the starter script.
 

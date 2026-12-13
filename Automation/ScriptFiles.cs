@@ -34,37 +34,51 @@ public sealed class ScriptFiles(string folder)
         WriteGuide();
         var candidate = ReadLibrary(settings, false);
         var original = candidate.ProfileSource;
-        var added = UpgradeStarters(candidate);
-        try { Commit(settings, candidate); }
+        List<ScriptEntry> added = [];
+        try
+        {
+            UpgradeStarters(candidate, added);
+            Commit(settings, candidate);
+        }
         catch
         {
             // Once the index references the script, keep it even if the local cache write failed.
-            if (added != null && candidate.ProfileSource == original) Delete(added);
+            if (candidate.ProfileSource == original)
+                foreach (var script in added) Delete(script);
             throw;
         }
     }
 
-    ScriptEntry? UpgradeStarters(Settings candidate)
+    void UpgradeStarters(Settings candidate, List<ScriptEntry> added)
     {
-        if (candidate.StarterVersion >= 1) return null;
-        candidate.StarterVersion = 1;
-        var binding = ScriptBinding.PauseKey();
-        if (File.Exists(Path.Combine(Folder, "pause.lua")) ||
-            candidate.Bindings.Any(b => b.Name == binding.Name) ||
-            candidate.Scripts.Any(s => s.Name.Equals("Pause", StringComparison.OrdinalIgnoreCase) ||
-                new CommandSet([s]).Match("pause") != null)) return null;
+        if (candidate.StarterVersion >= Settings.CurrentStarters) return;
+        if (candidate.StarterVersion < 1)
+            Add(Settings.PauseScript(), "pause.lua", ScriptBinding.PauseKey());
+        if (candidate.StarterVersion < 2)
+            Add(Settings.ScreenshotScript(), "take-screenshot.lua");
+        candidate.StarterVersion = Settings.CurrentStarters;
 
-        if (!candidate.Profiles.Any(p => p.Name == "Desktop")) binding.Overrides.Clear();
-        candidate.Bindings.Add(binding);
-        var pause = Save(Settings.PauseScript(), null);
-        candidate.Scripts.Add(pause);
-        foreach (var profile in candidate.Profiles.Where(p => p.Name is "Gaming" or "Desktop"))
+        void Add(ScriptEntry starter, string file, ScriptBinding? binding = null)
         {
-            try { _ = new CommandSet(candidate.Scripts.Where(s => profile.Enabled.Contains(s.Id)).Append(pause)); }
-            catch (FormatException) { continue; } // A full vocabulary must remain usable.
-            profile.Enabled.Add(pause.Id);
+            if (File.Exists(Path.Combine(Folder, file)) ||
+                candidate.Scripts.Any(s => s.Name.Equals(starter.Name, StringComparison.OrdinalIgnoreCase) ||
+                    new CommandSet([s]).Match(starter.Pattern) != null)) return;
+            if (binding != null)
+            {
+                if (candidate.Bindings.Any(b => b.Name == binding.Name)) return;
+                if (!candidate.Profiles.Any(p => p.Name == "Desktop")) binding.Overrides.Clear();
+                candidate.Bindings.Add(binding);
+            }
+            var script = Save(starter, null);
+            added.Add(script);
+            candidate.Scripts.Add(script);
+            foreach (var profile in candidate.Profiles.Where(p => p.Name is "Gaming" or "Desktop"))
+            {
+                try { _ = new CommandSet(candidate.Scripts.Where(s => profile.Enabled.Contains(s.Id))); }
+                catch (FormatException) { continue; } // A full vocabulary must remain usable.
+                profile.Enabled.Add(script.Id);
+            }
         }
-        return pause;
     }
 
     void WriteGuide()

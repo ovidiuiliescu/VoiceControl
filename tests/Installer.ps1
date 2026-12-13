@@ -79,6 +79,8 @@ try {
         }
         $state = Get-Content -Raw -Encoding UTF8 -LiteralPath "$scripts/app-state.json" | ConvertFrom-Json
         if (!$state.loaded -or $state.activeProfile -ne 'Gaming') { throw 'The isolated scripts folder did not load.' }
+        if ($state.profiles.Gaming.enabledScripts -notcontains 'take-screenshot.lua' -or
+            !(Test-Path -LiteralPath "$scripts/take-screenshot.lua")) { throw 'Missing bundled screenshot command.' }
         if (!$app.CloseMainWindow() -or !$app.WaitForExit(15000) -or $app.ExitCode -ne 0) {
             throw 'The installed window did not close normally.'
         }

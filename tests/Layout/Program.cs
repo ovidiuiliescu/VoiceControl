@@ -146,9 +146,9 @@ if (args is ["--agent-trial", var trial])
     return;
 }
 settings.Files.Initialize(settings);
-if (Directory.GetFiles(settings.ScriptDirectory, "*.lua").Length != 5 ||
+if (Directory.GetFiles(settings.ScriptDirectory, "*.lua").Length != 6 ||
     File.ReadAllText(Path.Combine(scratch, "library.json")).Contains("tap("))
-    throw new Exception("Expected five external scripts.");
+    throw new Exception("Expected six external scripts.");
 var guide = Path.Combine(settings.ScriptDirectory, "AGENTS.md");
 File.WriteAllText(guide, "outdated");
 settings = Settings.Load();
@@ -376,7 +376,7 @@ if (screenshots)
     const string phrase = "save to slot five";
     window.FindControl<TextBox>("TestPhrase")!.Text = phrase;
     ButtonClick("TestButton");
-    window.Height = 790;
+    window.Height = 854;
     SaveShot("scripts");
     window.Height = 754;
     ButtonClick("BindingsNav");
@@ -388,7 +388,7 @@ if (screenshots)
     ProfileAction(0, "Cancel");
     window.Height = 754;
     ButtonClick("GuideNav");
-    window.Height = 1010;
+    window.Height = 1060;
     SaveShot("lua-guide");
     window.Height = 754;
     ButtonClick("ConsoleNav");
@@ -488,7 +488,7 @@ var shared = new MemoryStream();
 ProfileArchive.Export(settings, settings.Current, shared);
 shared.Position = 0;
 var imported = ProfileArchive.Import(settings, shared);
-if (imported.Name != "Gaming (2)" || imported.Enabled.Count != 3 || settings.Current.Name != "Gaming"
+if (imported.Name != "Gaming (2)" || imported.Enabled.Count != 4 || settings.Current.Name != "Gaming"
     || settings.Bindings.First().Value(imported.Name) != "F6") throw new Exception("Import failed.");
 var agent = Path.Combine(settings.ScriptDirectory, "agent.lua");
 File.WriteAllText(agent, "-- @name Test slot\n-- @phrase Save to slot {slot:1-10}\nerror('must not evaluate')");
@@ -535,7 +535,7 @@ string[] ShownPhrases() => window.ConsolePhrases.Children.Cast<Border>()
     .Select(chip => ((TextBlock)chip.Child!).Text!).ToArray();
 if (!ShownPhrases().Contains("Save to slot {slot:1-10}")) throw new Exception("Missing placeholder phrase.");
 window.ConsoleProfile.SelectedIndex = 1;
-if (ShownPhrases() is not ["Pause"] || window.ProfilePicker.SelectedIndex != 1 ||
+if (ShownPhrases() is not ["Pause", "Take screenshot"] || window.ProfilePicker.SelectedIndex != 1 ||
     window.BindingProfile.SelectedIndex != 1 || Settings.Load().Current.Name != "Desktop")
     throw new Exception("Console profile selection was not applied.");
 window.LogRecognition(new(DateTimeOffset.Now, "[unk]", null));
@@ -547,16 +547,16 @@ if (!ContainsLabel(log.Children[0], "Desktop") || !ContainsLabel(log.Children[0]
     throw new Exception("Console history lost its original profile or mode.");
 ButtonClick("ScriptsNav");
 Dispatcher.UIThread.RunJobs();
-var pauseToggle = window.Rows.GetVisualDescendants().OfType<ToggleSwitch>().Single(t => t.IsChecked == true);
-pauseToggle.IsChecked = false;
+var desktopToggles = window.Rows.GetVisualDescendants().OfType<ToggleSwitch>().Where(t => t.IsChecked == true).ToArray();
+foreach (var toggle in desktopToggles) toggle.IsChecked = false;
 ButtonClick("ConsoleNav");
 if (!window.NoPhrases.IsVisible || ShownPhrases().Length != 0) throw new Exception("Missing empty profile hint.");
 ButtonClick("ScriptsNav");
-pauseToggle.IsChecked = true;
+foreach (var toggle in desktopToggles) toggle.IsChecked = true;
 ButtonClick("ConsoleNav");
-if (ShownPhrases() is not ["Pause"] || window.NoPhrases.IsVisible) throw new Exception("Console ignored a script toggle.");
+if (ShownPhrases() is not ["Pause", "Take screenshot"] || window.NoPhrases.IsVisible) throw new Exception("Console ignored a script toggle.");
 window.ConsoleProfile.SelectedIndex = 0;
-if (!settings.SampleMode || window.ModePicker.SelectedIndex != 1 || ShownPhrases().Length != 4)
+if (!settings.SampleMode || window.ModePicker.SelectedIndex != 1 || ShownPhrases().Length != 5)
     throw new Exception("Switching back lost the active phrases or Sample mode.");
 for (int i = 0; i < 175; i++) window.LogRecognition(new(DateTimeOffset.Now, "overflow", null));
 if (log.Children.Count != 150) throw new Exception("Console row limit failed.");
@@ -581,10 +581,10 @@ window.FindControl<TextBox>("ScriptName")!.Text = "Test script";
 window.FindControl<TextBox>("Phrase")!.Text = "Test script";
 window.FindControl<TextBox>("Lua")!.Text = "tap('X')";
 ButtonClick("SaveButton");
-if (Settings.Load().Scripts.Count != 6) throw new Exception("Script not saved.");
+if (Settings.Load().Scripts.Count != 7) throw new Exception("Script not saved.");
 ButtonClick("DeleteButton");
 ButtonClick("DeleteButton");
-if (Settings.Load().Scripts.Count != 5) throw new Exception("Script not removed.");
+if (Settings.Load().Scripts.Count != 6) throw new Exception("Script not removed.");
 window.Close();
 if (args.Length == 0)
 {
@@ -684,7 +684,7 @@ File.WriteAllText(existing, "-- @name Load\n-- @phrase Load game\ntap('F7')");
 settings.Files.ChangeFolder(settings, otherFolder);
 settings = Settings.Load();
 if (settings.ScriptDirectory != otherFolder || !File.Exists(Path.Combine(otherFolder, "AGENTS.md"))
-    || !File.ReadAllText(existing).Contains("F7") || settings.Profiles[0].Enabled.Count != 2
+    || !File.ReadAllText(existing).Contains("F7") || settings.Profiles[0].Enabled.Count != 3
     || !File.Exists(Path.Combine(scratch, "Scripts", "quick-load.lua"))) throw new Exception("Folder change lost data.");
 
 // Recreate the legacy embedded library, then migrate and change it externally.
@@ -713,7 +713,7 @@ shared.Position = 0;
 var onOtherMachine = ProfileArchive.Import(migrated, shared);
 var restored = Settings.Load();
 var importedScripts = restored.Scripts.Where(s => onOtherMachine.Enabled.Contains(s.Id)).ToList();
-if (importedScripts.Count != 3 || importedScripts.Any(s => s.AllowRun) || restored.Current.Name != "Test" ||
+if (importedScripts.Count != 4 || importedScripts.Any(s => s.AllowRun) || restored.Current.Name != "Test" ||
     restored.Bindings.First().Value(onOtherMachine.Name) != "F6" || restored.Bindings.First().Value("Test") != "F5")
     throw new Exception("Cross-library profile import failed.");
 shared.Position = 0;

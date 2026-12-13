@@ -87,6 +87,8 @@ public sealed class Settings
             """);
 
     internal static ScriptEntry PauseScript() => new(Guid.NewGuid(), "Pause", "Pause", "tap(binding_pause_key)");
+    internal static ScriptEntry ScreenshotScript() => new(Guid.NewGuid(), "Take Screenshot", "Take screenshot", "screenshot()");
+    internal const int CurrentStarters = 2;
 
     public static Settings Defaults()
     {
@@ -111,8 +113,9 @@ public sealed class Settings
             end
             """);
         var pause = PauseScript();
-        return new Settings { StarterVersion = 1, Scripts = [save, load, quit, device, pause],
-            Profiles = [new("Gaming", [save.Id, load.Id, pause.Id]), new("Desktop", [pause.Id])] };
+        var screenshot = ScreenshotScript();
+        return new Settings { StarterVersion = CurrentStarters, Scripts = [save, load, quit, device, pause, screenshot],
+            Profiles = [new("Gaming", [save.Id, load.Id, pause.Id, screenshot.Id]), new("Desktop", [pause.Id, screenshot.Id])] };
     }
 
     public void Save()

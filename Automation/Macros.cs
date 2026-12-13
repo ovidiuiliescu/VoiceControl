@@ -8,6 +8,7 @@ public sealed record Keys(string[] Names, long Hold) : Step;
 public sealed record Wait(long Milliseconds) : Step;
 public sealed record Launch(string Program, string[] Arguments) : Step;
 public sealed record LockWindows : Step;
+public sealed record Screenshot : Step;
 
 public static class Macros
 {
@@ -58,6 +59,11 @@ public static class Macros
                 batch.Add((step, 1));
             }
         });
+        Register("screenshot", a =>
+        {
+            if (a.Count != 0) throw new ScriptRuntimeException("screenshot() saves to the Desktop and takes no arguments.");
+            batch.Add((new Screenshot(), 1));
+        });
         Register("lock_windows", _ =>
         {
             if (!OperatingSystem.IsWindows()) throw new ScriptRuntimeException("lock_windows requires Windows.");
@@ -106,6 +112,7 @@ public static class Macros
         Keys k => string.Join("+", k.Names) + (k.Hold == 50 ? "" : $" ({k.Hold} ms)"),
         Wait w => $"{w.Milliseconds} ms",
         LockWindows => "Lock Windows session",
+        Screenshot => "Save screenshot to Desktop",
         Launch launch => $"Run {launch.Program} {string.Join(" ", launch.Arguments)}",
         _ => ""
     };
@@ -130,6 +137,9 @@ public static class Macros
                 token.ThrowIfCancellationRequested();
                 switch (step)
                 {
+                    case Screenshot:
+                        ScreenCapture.SaveToDesktop(token);
+                        break;
                     case LockWindows:
                         Keyboard.LockSession();
                         return;

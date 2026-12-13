@@ -11,7 +11,7 @@ The transcript describes what was said. The expectation describes what the app s
 
 ## Fixture sources and regeneration
 
-The 44 synthetic WAVs use the [public-domain Bryce and LJSpeech medium voices](https://brycebeattie.com/files/tts/) with local Piper synthesis. See the [audio license and model cards](Voice-Samples-LICENSE.txt). Only the two `save-5.wav` clips and their license ship with the app. No speech synthesis tools or voice weights are required to run the app or tests.
+The 46 synthetic WAVs use the [public-domain Bryce and LJSpeech medium voices](https://brycebeattie.com/files/tts/) with local Piper synthesis. See the [audio license and model cards](Voice-Samples-LICENSE.txt). Only the two `save-5.wav` clips and their license ship with the app. No speech synthesis tools or voice weights are required to run the app or tests.
 
 To regenerate these clips, run the following in a disposable Python 3.12 environment from the repository root.
 
@@ -45,7 +45,7 @@ Replay uses the application's speech gate, segmentation, CPU decoder and matcher
 
 The original slot fixtures exercise strict matching so that negated commands remain negatives. To test the default leading-words setting, pass `tests/leading-words` as the second argument. These clips use the same two offline English voices to exercise “This is quick save” and the one-word “Pause” with the Gaming profile's vocabulary.
 
-Run `dotnet run -c Release --project tests/Layout -- /path/to/vosk-model-small-en-us-0.15 --console-replay` to test Console through profile changes, simulated microphone changes, library reload and a fresh window loaded from disk. [The profile-switch manifest](../profile-switch/samples.jsonl) uses Bryce and LJSpeech for all five starter phrases and reuses the Pause recordings. Each expected command is a Lua filename without its extension. The isolated Gaming profile enables all five for this test. Desktop enables only Pause and must reject the rest.
+Run `dotnet run -c Release --project tests/Layout -- /path/to/vosk-model-small-en-us-0.15 --console-replay` to test Console through profile changes, simulated microphone changes, library reload and a fresh window loaded from disk. [The profile-switch manifest](../profile-switch/samples.jsonl) uses Bryce and LJSpeech for all six starter phrases and reuses the Pause recordings. Each expected command is a Lua filename without its extension. The isolated Gaming profile enables all six for this test. Desktop enables Pause and Take Screenshot and must reject the rest.
 
 The test replays the ten recordings followed by three more Pause utterances about two seconds apart. The worker keeps the speech gate and segmenter running between utterances and uses the vocabulary supplied by the app. It checks the visible phrases and each result in Sample mode. No physical input or output device is needed and the lock and close scripts never run.
 

@@ -88,6 +88,7 @@ MoonSharp evaluates each body once in a fresh environment with basic, math, stri
 - `hold("Space", 700)` holds a key for a positive whole number of milliseconds, then releases it.
 - `chord("Ctrl", "Shift", "S")` presses 1–6 distinct keys together and releases in reverse order. Key actions include a 60 ms gap.
 - `sequence(binding_open_save_menu)` plays a comma-separated list such as `Escape, 300ms, Down, Down, Enter`. Use `+` for simultaneous keys, as in `Ctrl+S`. An empty sequence does nothing.
+- `screenshot()` saves a timestamped PNG to the Desktop in Live actions. It takes no arguments and returns no pixels or path. Reuse `take-screenshot.lua` for “Take screenshot”. Verify with the expected plan `Save screenshot to Desktop`. Windows captures the foreground display, macOS the main display and Linux/X11 the display under the pointer.
 - `lock_windows()` requests a Windows session lock and ends the sequence. Use it only in the Windows branch of a requested device lock command.
 - `run("notepad.exe", "notes.txt")` launches a program with up to 31 separate string arguments. It does not wait or capture output. Use only if requested. The user must enable **Allow program launch** for that script. Commands requiring a shell need an explicit shell executable. Never interpolate untrusted text into shell commands.
 

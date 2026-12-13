@@ -54,6 +54,78 @@ public class LibraryTests : IsolatedTest
     }
 
     [Fact]
+    public async Task ScreenshotPreviewAndAgentChecksDoNotCapture()
+    {
+        var result = await Request(checks: [new("take screenshot", "take-screenshot.lua", "Save screenshot to Desktop", "Gaming"),
+            new("please take screenshot", "take-screenshot.lua", "Save screenshot to Desktop", "Desktop")]);
+        Assert.True((bool)result["ok"]!, result.ToString());
+        var script = live.Scripts.Single(s => s.FileName == "take-screenshot.lua");
+        Assert.False(script.AllowRun);
+        Assert.IsType<Screenshot>(Assert.Single(Macros.Plan(new(script, []))));
+        Assert.Throws<MoonSharp.Interpreter.ScriptRuntimeException>(() =>
+            Macros.Plan(new(script with { Lua = "screenshot('elsewhere')" }, [])).ToList());
+    }
+
+    [Fact]
+    public void ScreenshotWritesDistinctPngFilesAndHonorsCancellation()
+    {
+        string desktop = Path.Combine(Home, "Desktop");
+        using var cancel = new CancellationTokenSource();
+        SkiaSharp.SKBitmap Capture()
+        {
+            var bitmap = new SkiaSharp.SKBitmap(24, 16);
+            bitmap.Erase(SkiaSharp.SKColors.Coral);
+            return bitmap;
+        }
+        string first = ScreenCapture.Save(desktop, Capture, cancel.Token);
+        string second = ScreenCapture.Save(desktop, Capture, cancel.Token);
+        Assert.NotEqual(first, second);
+        Assert.StartsWith(Path.Combine(desktop, "VoiceControl "), first);
+        Assert.EndsWith(".png", first);
+        using var png = SkiaSharp.SKBitmap.Decode(first);
+        Assert.Equal((24, 16), (png.Width, png.Height));
+        Assert.Equal(SkiaSharp.SKColors.Coral, png.GetPixel(0, 0));
+        cancel.Cancel();
+        Assert.Throws<OperationCanceledException>(() =>
+            ScreenCapture.Save(desktop, () => throw new Exception("Unexpected capture"), cancel.Token));
+        Assert.Equal(2, Directory.GetFiles(desktop).Length);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("take-screenshot.lua")]
+    [InlineData("existing.lua")]
+    public void ScreenshotUpgradeIsOnceOnlyAndPreservesExistingCommands(string? custom)
+    {
+        var original = live.Scripts.Single(s => s.FileName == "take-screenshot.lua");
+        live.Files.Delete(original);
+        live.Scripts.Remove(original);
+        foreach (var profile in live.Profiles) profile.Enabled.Remove(original.Id);
+        live.Profiles.Add(new("Custom", []));
+        live.StarterVersion = 1;
+        live.Save();
+        const string userScript = "-- @name My capture\n-- @phrase Take screenshot\ntap('F12')";
+        if (custom != null) File.WriteAllText(FileIn(custom), userScript);
+        var saved = Settings.Load();
+        var script = Assert.Single(saved.Scripts, s => s.Pattern == "Take screenshot");
+        Assert.Empty(saved.Profiles.Last().Enabled);
+        if (custom == null)
+        {
+            Assert.All(saved.Profiles.Take(2), p => Assert.Contains(script.Id, p.Enabled));
+            saved.Files.Delete(script);
+            saved.Scripts.Remove(script);
+            foreach (var profile in saved.Profiles) profile.Enabled.Remove(script.Id);
+            saved.Save();
+            Assert.DoesNotContain(Settings.Load().Scripts, s => s.Pattern == "Take screenshot");
+        }
+        else
+        {
+            Assert.Equal(userScript, File.ReadAllText(FileIn(custom)));
+            Assert.All(saved.Profiles, p => Assert.DoesNotContain(script.Id, p.Enabled));
+        }
+    }
+
+    [Fact]
     public async Task BundledPauseResolvesPerProfileWithoutSendingKeys()
     {
         Assert.Contains("tap(binding_pause_key)", File.ReadAllText(FileIn("pause.lua")));
@@ -207,8 +279,8 @@ public class LibraryTests : IsolatedTest
         Assert.Equal("F6", (string?)preview["profiles"]!["Desktop"]!["bindings"]![key]!["value"]);
         var current = (await Request("state"))["state"]!;
         Assert.True((bool)current["loaded"]!);
-        Assert.Equal(5, current["scripts"]!.AsObject().Count);
-        Assert.Single(current["profiles"]!["Desktop"]!["enabledScripts"]!.AsArray());
+        Assert.Equal(6, current["scripts"]!.AsObject().Count);
+        Assert.Equal(2, current["profiles"]!["Desktop"]!["enabledScripts"]!.AsArray().Count);
         Assert.Equal("F5", (string?)current["profiles"]!["Desktop"]!["bindings"]![key]!["value"]);
         Assert.DoesNotContain("allowRun", current.ToJsonString());
         Assert.DoesNotContain("tap(", current.ToJsonString());
@@ -217,8 +289,8 @@ public class LibraryTests : IsolatedTest
         Assert.False((bool)failed["applied"]!);
         Assert.Contains("Gaming", (string?)failed["error"]);
         Assert.Contains("Desktop", (string?)failed["error"]);
-        Assert.Equal(live.Scripts.Single(s => s.Name == "Pause").Id, Assert.Single(live.Profiles[1].Enabled));
-        Assert.Single(State()["profiles"]!["Desktop"]!["enabledScripts"]!.AsArray());
+        Assert.True(live.Profiles[1].Enabled.SetEquals(live.Scripts.Where(s => s.Name is "Pause" or "Take Screenshot").Select(s => s.Id)));
+        Assert.Equal(2, State()["profiles"]!["Desktop"]!["enabledScripts"]!.AsArray().Count);
         var applied = await Request("reload", checks);
         Assert.True((bool)applied["applied"]!, applied.ToString());
         Assert.Equal("Gaming", live.Current.Name);
@@ -320,8 +392,8 @@ public class LibraryTests : IsolatedTest
         Assert.Equal("F6", saved.ResolveBindings()["binding_quick_save_key"]);
         Assert.True(saved.SampleMode && saved.Preview);
         Assert.Equal("F5", saved.Bindings[0].Value("Gaming"));
-        Assert.Equal(saved.Scripts.Single(s => s.Name == "Pause").Id,
-            Assert.Single(saved.Profiles.Single(p => p.Name == "Desktop").Enabled));
+        Assert.True(saved.Profiles.Single(p => p.Name == "Desktop").Enabled.SetEquals(
+            saved.Scripts.Where(s => s.Name is "Pause" or "Take Screenshot").Select(s => s.Id)));
     }
 
     [Fact]
@@ -480,9 +552,9 @@ public class LibraryTests : IsolatedTest
         live.Files.ChangeFolder(live, next);
         var copy = Settings.Load();
         Assert.Equal(next, copy.ScriptDirectory);
-        Assert.Equal(5, copy.Scripts.Count);
+        Assert.Equal(6, copy.Scripts.Count);
         Assert.DoesNotContain(copy.Scripts.Single(s => s.Name == "Other").Id, copy.Current.Enabled);
-        Assert.Equal(2, copy.Current.Enabled.Count);
+        Assert.Equal(3, copy.Current.Enabled.Count);
     }
 
     [Fact]
@@ -497,7 +569,7 @@ public class LibraryTests : IsolatedTest
         buffer.Position = 0;
         using (var zip = new ZipArchive(buffer, ZipArchiveMode.Read, true))
         {
-            Assert.Equal(4, zip.Entries.Count);
+            Assert.Equal(5, zip.Entries.Count);
             using var reader = new StreamReader(zip.GetEntry("manifest.json")!.Open());
             string manifest = reader.ReadToEnd();
             Assert.Contains("F3", manifest);
@@ -507,7 +579,7 @@ public class LibraryTests : IsolatedTest
         buffer.Position = 0;
         Profile imported = ProfileArchive.Import(live, buffer);
         Assert.Equal("Gaming (2)", imported.Name);
-        Assert.Equal(3, imported.Enabled.Count);
+        Assert.Equal(4, imported.Enabled.Count);
         Assert.DoesNotContain(live.Scripts.Where(s => imported.Enabled.Contains(s.Id)), s => s.AllowRun);
         Assert.Equal("Gaming", live.Current.Name);
         Assert.Equal("F3", live.Bindings[0].Value(imported.Name));

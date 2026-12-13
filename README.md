@@ -36,7 +36,7 @@ VoiceControl listens for short English commands while you play, even when minimi
 
 [![Recognition console with the Gaming profile, enabled commands, transcripts, a rejected phrase and slot number 5](docs/screenshots/console.png)](docs/screenshots/console.png)
 
-**Only seeing Pause?** Desktop starts with just that command. Switch to **Gaming** for Quick Save, Quick Load and Pause. The screenshot also shows the optional Save game script below.
+**Say “Take screenshot”** in Gaming or Desktop to save a timestamped PNG to your Desktop in **Live actions**. Sample mode and Preview only leave your screen untouched. Switch to Gaming for Quick Save and Quick Load. The console above also shows the optional Save game script below.
 
 ## Save to slot five
 
