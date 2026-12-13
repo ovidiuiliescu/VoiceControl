@@ -8,6 +8,6 @@
     </linearGradient>
   </defs>
   <path fill="url(#mint)" d="M33 8H95C112 8 123 20 123 37V74C123 91 112 103 95 103H69L43 121Q37 125 37 117V103H33C16 103 5 91 5 74V37C5 20 16 8 33 8Z"/>
-  <path d="M21 49V63 M35 40V72 M49 31L64 80L79 31 M93 40V72 M107 49V63"
+  <path d="M20 48V64 M36 40V72 M50 32L64 80L78 32 M92 40V72 M108 48V64"
         fill="none" stroke="#0C2535" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

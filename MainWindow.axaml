@@ -1,6 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     x:Class="VoiceControl.MainWindow" Title="VoiceControl" Width="1060" Height="754" MinWidth="760" MinHeight="460"
-    Icon="avares://VoiceControl/Assets/VoiceControl.png"
+    Icon="avares://VoiceControl/Assets/VoiceControl.ico"
     WindowStartupLocation="CenterScreen" Background="#11161F" Foreground="#F1F4FA" FontSize="14">
   <Window.Styles>
     <Style Selector="TextBlock.sub"><Setter Property="Foreground" Value="#A7B5C9"/><Setter Property="FontSize" Value="13"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
@@ -25,8 +25,21 @@
     <Border Padding="15,14" Background="#19212E">
       <Grid ColumnDefinitions="Auto,*,Auto">
         <StackPanel Orientation="Horizontal" Spacing="11" VerticalAlignment="Center">
-          <Image x:Name="BrandLogo" Width="34" Height="34" Source="avares://VoiceControl/Assets/VoiceControl.png"
-                 RenderOptions.BitmapInterpolationMode="HighQuality"/>
+          <Viewbox x:Name="BrandLogo" Width="32" Height="32">
+            <Canvas Width="128" Height="128">
+              <Path Data="M33 8H95C112 8 123 20 123 37V74C123 91 112 103 95 103H69L43 121Q37 125 37 117V103H33C16 103 5 91 5 74V37C5 20 16 8 33 8Z">
+                <Path.Fill>
+                  <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,65%">
+                    <GradientStop Color="#AFFFE3" Offset="0"/>
+                    <GradientStop Color="#55EBCB" Offset="0.44"/>
+                    <GradientStop Color="#39B7F6" Offset="1"/>
+                  </LinearGradientBrush>
+                </Path.Fill>
+              </Path>
+              <Path Data="M20 48V64 M36 40V72 M50 32L64 80L78 32 M92 40V72 M108 48V64"
+                    Stroke="#0C2535" StrokeThickness="9.5" StrokeLineCap="Round" StrokeJoin="Round"/>
+            </Canvas>
+          </Viewbox>
           <TextBlock Text="VoiceControl" VerticalAlignment="Center" FontSize="20" FontWeight="SemiBold"/>
         </StackPanel>
         <Viewbox Grid.Column="1" StretchDirection="DownOnly" Margin="6,0">

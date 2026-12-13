@@ -15,7 +15,7 @@
   <ItemGroup>
     <Compile Remove="tests/**/*.cs" />
     <InternalsVisibleTo Include="Layout" />
-    <AvaloniaResource Include="Assets/VoiceControl.png" />
+    <AvaloniaResource Include="Assets/VoiceControl.ico" />
     <InternalsVisibleTo Include="Regression" />
     <EmbeddedResource Include="Assets/ScriptGuide.md" LogicalName="VoiceControl.ScriptGuide" />
     <PackageReference Include="Avalonia.Desktop" Version="11.3.22" />

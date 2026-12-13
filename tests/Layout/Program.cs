@@ -253,7 +253,7 @@ if (args.Length == 0 || screenshots)
     var picker = new MainWindow(settings);
     picker.Show();
     Dispatcher.UIThread.RunJobs();
-    if (picker.Icon is null || picker.BrandLogo.Source is null)
+    if (picker.Icon is null || picker.BrandLogo.Child is not Canvas { Children.Count: 2 })
         throw new InvalidOperationException("VoiceControl window or header icon missing.");
     var downloads = picker.ModelRows.GetVisualDescendants().OfType<Button>()
         .Where(b => b.Content as string == "Download & use" && b.IsEnabled).ToArray();
