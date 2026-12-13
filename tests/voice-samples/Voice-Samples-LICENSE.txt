@@ -1,0 +1,19 @@
+VoiceControl synthetic speech fixtures
+SPDX-License-Identifier: CC0-1.0
+
+To the extent that the VoiceControl contributors hold copyright or related
+rights in these generated WAVs, they dedicate those rights under CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+This applies only to the Bryce and LJSpeech synthetic recordings listed in
+the voice-samples, leading-words and profile-switch manifests, including
+the copies of save-5.wav shipped as Assets/bryce.wav and Assets/ljspeech.wav.
+It does not cover future contributors' recordings, software or models.
+
+Generated locally with Piper using Bryce Beattie's public-domain US English
+Bryce and LJSpeech medium voices. The author lists their terms here:
+https://brycebeattie.com/files/tts/
+
+Model cards (weights and synthesis tools are not bundled):
+https://huggingface.co/rhasspy/piper-voices/blob/787e2bde51f316fdd6727dbe37b765f37c766413/en/en_US/bryce/medium/MODEL_CARD
+https://huggingface.co/rhasspy/piper-voices/blob/787e2bde51f316fdd6727dbe37b765f37c766413/en/en_US/ljspeech/medium/MODEL_CARD

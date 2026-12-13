@@ -1,0 +1,32 @@
+{"file":"bryce/save-1.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"Save to slot one.","expected":{"command":"save-to-slot","args":{"slot":1}}}
+{"file":"bryce/save-2.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"Save to slot two.","expected":{"command":"save-to-slot","args":{"slot":2}}}
+{"file":"bryce/save-3.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"Save to slot three.","expected":{"command":"save-to-slot","args":{"slot":3}}}
+{"file":"bryce/save-4.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"Save to slot four.","expected":{"command":"save-to-slot","args":{"slot":4}}}
+{"file":"bryce/save-5.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"Save to slot five.","expected":{"command":"save-to-slot","args":{"slot":5}}}
+{"file":"bryce/save-6.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"Save to slot six.","expected":{"command":"save-to-slot","args":{"slot":6}}}
+{"file":"bryce/save-7.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"Save to slot seven.","expected":{"command":"save-to-slot","args":{"slot":7}}}
+{"file":"bryce/save-8.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"Save to slot eight.","expected":{"command":"save-to-slot","args":{"slot":8}}}
+{"file":"bryce/save-9.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"Save to slot nine.","expected":{"command":"save-to-slot","args":{"slot":9}}}
+{"file":"bryce/save-10.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"Save to slot ten.","expected":{"command":"save-to-slot","args":{"slot":10}}}
+{"file":"bryce/negated.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"Don\u0027t save to slot five.","expected":null}
+{"file":"bryce/out-of-range.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"Save to slot eleven.","expected":null}
+{"file":"bryce/missing-number.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"Save to slot.","expected":null}
+{"file":"bryce/wrong-action.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"Load from slot five.","expected":null}
+{"file":"bryce/conversation.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"I think there are five slots left.","expected":null}
+{"file":"bryce/too-long.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"I want to finish this level before going back to the main menu because I still have time to save to slot five.","expected":null}
+{"file":"ljspeech/save-1.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Save to slot one.","expected":{"command":"save-to-slot","args":{"slot":1}}}
+{"file":"ljspeech/save-2.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Save to slot two.","expected":{"command":"save-to-slot","args":{"slot":2}}}
+{"file":"ljspeech/save-3.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Save to slot three.","expected":{"command":"save-to-slot","args":{"slot":3}}}
+{"file":"ljspeech/save-4.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Save to slot four.","expected":{"command":"save-to-slot","args":{"slot":4}}}
+{"file":"ljspeech/save-5.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Save to slot five.","expected":{"command":"save-to-slot","args":{"slot":5}}}
+{"file":"ljspeech/save-6.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Save to slot six.","expected":{"command":"save-to-slot","args":{"slot":6}}}
+{"file":"ljspeech/save-7.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Save to slot seven.","expected":{"command":"save-to-slot","args":{"slot":7}}}
+{"file":"ljspeech/save-8.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Save to slot eight.","expected":{"command":"save-to-slot","args":{"slot":8}}}
+{"file":"ljspeech/save-9.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Save to slot nine.","expected":{"command":"save-to-slot","args":{"slot":9}}}
+{"file":"ljspeech/save-10.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Save to slot ten.","expected":{"command":"save-to-slot","args":{"slot":10}}}
+{"file":"ljspeech/negated.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Don\u0027t save to slot five.","expected":null}
+{"file":"ljspeech/out-of-range.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Save to slot eleven.","expected":null}
+{"file":"ljspeech/missing-number.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Save to slot.","expected":null}
+{"file":"ljspeech/wrong-action.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Load from slot five.","expected":null}
+{"file":"ljspeech/conversation.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"I think there are five slots left.","expected":null}
+{"file":"ljspeech/too-long.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"I want to finish this level before going back to the main menu because I still have time to save to slot five.","expected":null}

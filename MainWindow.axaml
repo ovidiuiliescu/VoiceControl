@@ -1,0 +1,311 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="VoiceControl.MainWindow" Title="VoiceControl" Width="1060" Height="754" MinWidth="760" MinHeight="460"
+    WindowStartupLocation="CenterScreen" Background="#11161F" Foreground="#F1F4FA" FontSize="14">
+  <Window.Styles>
+    <Style Selector="TextBlock.sub"><Setter Property="Foreground" Value="#A7B5C9"/><Setter Property="FontSize" Value="13"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    <Style Selector="TextBlock.label"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#C5D0E0"/><Setter Property="FontSize" Value="13"/></Style>
+    <Style Selector="TextBlock.heading"><Setter Property="FontSize" Value="24"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+    <Style Selector="TextBlock.mono"><Setter Property="FontFamily" Value="Cascadia Mono, Consolas, Menlo, monospace"/><Setter Property="Foreground" Value="#84E4C9"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    <Style Selector="Button"><Setter Property="CornerRadius" Value="7"/><Setter Property="Padding" Value="15,9"/><Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="Background" Value="#293445"/><Setter Property="BorderThickness" Value="0"/></Style>
+    <Style Selector="Button.primary"><Setter Property="Background" Value="#81E7CD"/><Setter Property="Foreground" Value="#102A28"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="#A6F5E0"/><Setter Property="Foreground" Value="#102A28"/></Style>
+    <Style Selector="Button.nav"><Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#B4C0D2"/><Setter Property="Padding" Value="7,8"/></Style>
+    <Style Selector="Button.selected"><Setter Property="Background" Value="#293647"/><Setter Property="Foreground" Value="#9DEFD8"/></Style>
+    <Style Selector="TextBox"><Setter Property="Background" Value="#101621"/><Setter Property="BorderBrush" Value="#394354"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="6"/><Setter Property="Padding" Value="10,8"/></Style>
+    <Style Selector="ComboBox"><Setter Property="CornerRadius" Value="7"/><Setter Property="Background" Value="#252F40"/></Style>
+    <Style Selector="Border.panel"><Setter Property="CornerRadius" Value="12"/><Setter Property="Background" Value="#1B2330"/><Setter Property="Padding" Value="20"/></Style>
+  </Window.Styles>
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Padding="15,14" Background="#19212E">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <StackPanel Orientation="Horizontal" Spacing="11" VerticalAlignment="Center">
+          <PathIcon Width="30" Height="30" Foreground="#81E7CD" Data="M0,11 H3 V19 H0 Z M6,5 H9 V25 H6 Z M12,0 H15 V30 H12 Z M18,7 H21 V23 H18 Z M24,10 H27 V20 H24 Z"/>
+          <TextBlock Text="VoiceControl" VerticalAlignment="Center" FontSize="20" FontWeight="SemiBold"/>
+        </StackPanel>
+        <Viewbox Grid.Column="1" StretchDirection="DownOnly" Margin="6,0">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="4">
+          <Button Classes="nav" x:Name="ScriptsNav" Content="Scripts"/>
+          <Button Classes="nav" x:Name="BindingsNav" Content="Bindings"/>
+          <Button Classes="nav" x:Name="ProfilesNav" Content="Profiles"/>
+          <Button Classes="nav" x:Name="ModelsNav" Content="Models"/>
+          <Button Classes="nav" x:Name="ConsoleNav" Content="Console" ToolTip.Tip="Enter sample mode and log recognition without running Lua"/>
+          <Button Classes="nav" x:Name="AgentsNav" Content="Agents"/>
+          <Button Classes="nav" x:Name="GuideNav" Content="Lua guide"/>
+        </StackPanel>
+        </Viewbox>
+        <Button Grid.Column="2" x:Name="ListenButton" Classes="primary" MinWidth="129"/>
+      </Grid>
+    </Border>
+    <Grid Grid.Row="1" Margin="21,17">
+      <Grid x:Name="Library" ColumnDefinitions="270,16,*">
+        <Grid RowDefinitions="Auto,Auto,*,Auto,Auto">
+          <TextBlock Classes="label" Text="Active profile"/>
+          <ComboBox Grid.Row="1" x:Name="ProfilePicker" HorizontalAlignment="Stretch" Margin="0,7,0,20"/>
+          <Grid Grid.Row="2" RowDefinitions="Auto,*">
+            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,11">
+              <TextBlock Text="All scripts" FontSize="18" FontWeight="SemiBold"/>
+              <TextBlock Grid.Column="1" x:Name="ActiveCount" Classes="sub" VerticalAlignment="Center"/>
+            </Grid>
+            <ScrollViewer Grid.Row="1"><StackPanel x:Name="Rows" Spacing="6"/></ScrollViewer>
+          </Grid>
+          <Button Grid.Row="3" x:Name="NewButton" Content="+  New script" HorizontalAlignment="Stretch" Margin="0,10,0,0"/>
+          <Grid Grid.Row="4" ColumnDefinitions="*,Auto" Margin="0,4,0,0">
+            <Button x:Name="FolderButton" Classes="nav" Content="Open scripts folder" HorizontalAlignment="Stretch"/>
+            <Button Grid.Column="1" x:Name="ReloadButton" Classes="nav" Content="Reload" ToolTip.Tip="Read scripts, profiles and bindings from the scripts folder"/>
+          </Grid>
+        </Grid>
+        <Border Grid.Column="2" Classes="panel">
+          <ScrollViewer>
+            <StackPanel Spacing="12" Margin="0,0,7,0">
+              <Grid ColumnDefinitions="*,Auto,Auto">
+                <TextBlock Text="Script editor" FontWeight="SemiBold" FontSize="19" VerticalAlignment="Center"/>
+                <Button Grid.Column="1" x:Name="DeleteButton" Classes="nav" Content="Delete" Margin="0,0,7,0"/>
+                <Button Grid.Column="2" x:Name="SaveButton" Classes="primary" Content="Save script"/>
+              </Grid>
+              <TextBlock x:Name="FileNotice" Foreground="#F6BD8E" IsVisible="False" TextWrapping="Wrap" FontSize="13"/>
+              <Grid ColumnDefinitions="2*,12,3*">
+                <StackPanel Spacing="5"><TextBlock Classes="label" Text="Name"/><TextBox x:Name="ScriptName" Watermark="Script name" MaxLength="54"/></StackPanel>
+                <StackPanel Grid.Column="2" Spacing="5"><TextBlock Classes="label" Text="Spoken phrase"/><TextBox x:Name="Phrase" Watermark="Save to slot {slot:1-10}" MaxLength="200"/></StackPanel>
+              </Grid>
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="Lua actions" Classes="label" VerticalAlignment="Center"/>
+                <CheckBox Grid.Column="1" x:Name="AllowRun" Content="Allow program launch" FontSize="13"/>
+              </Grid>
+              <TextBox x:Name="Lua" FontFamily="Cascadia Mono, Consolas, Menlo, monospace" AcceptsReturn="True" Height="210"
+                       TextWrapping="NoWrap" Foreground="#A1EEDA" VerticalContentAlignment="Top"
+                       ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Auto"/>
+              <TextBlock Classes="label" Text="Try a phrase without sending keys"/>
+              <Grid ColumnDefinitions="*,10,Auto">
+                <TextBox x:Name="TestPhrase" Watermark="Type the spoken command"/>
+                <Button Grid.Column="2" Content="Dry run" x:Name="TestButton"/>
+              </Grid>
+              <TextBlock x:Name="PlanText" Classes="mono" FontSize="13" MinHeight="34"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+      </Grid>
+      <Grid x:Name="ConsolePage" RowDefinitions="Auto,Auto,Auto,Auto,*" IsVisible="False" Margin="0,4">
+        <Grid ColumnDefinitions="*,Auto,210,Auto" ColumnSpacing="12">
+          <TextBlock Classes="heading" Text="Recognition console" VerticalAlignment="Center"/>
+          <TextBlock Grid.Column="1" Classes="label" Text="Active profile" VerticalAlignment="Center"/>
+          <ComboBox Grid.Column="2" x:Name="ConsoleProfile" HorizontalAlignment="Stretch"
+                    AutomationProperties.Name="Active profile" ToolTip.Tip="Switch the active profile throughout VoiceControl. Sample mode stays on."/>
+          <Button Grid.Column="3" x:Name="ClearLog" Content="Clear" VerticalAlignment="Center"/>
+        </Grid>
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16" Margin="0,8,0,14">
+          <TextBlock Classes="sub" VerticalAlignment="Center" x:Name="ConsoleHelp" Text="Speak for up to five seconds. Sample mode keeps 150 results in memory and never runs Lua."/>
+          <CheckBox Grid.Column="1" x:Name="VerboseLog" Content="Verbose log" ToolTip.Tip="Save diagnostics locally until you turn this off or close the app. Restarts listening. No recordings or transcripts."/>
+          <Button Grid.Column="2" x:Name="OpenLogs" Content="Open logs" Classes="nav" VerticalAlignment="Center"/>
+        </Grid>
+        <Border Grid.Row="2" Classes="panel" Padding="14,9" Margin="0,0,0,14">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+            <TextBlock x:Name="PhraseCount" Classes="label" VerticalAlignment="Center"/>
+            <ScrollViewer Grid.Column="1" MaxHeight="76" x:Name="PhraseScroll" HorizontalScrollBarVisibility="Disabled">
+              <WrapPanel x:Name="ConsolePhrases" Orientation="Horizontal"/>
+            </ScrollViewer>
+            <TextBlock Grid.Column="1" x:Name="NoPhrases" Classes="sub" Text="Enable a command in Scripts or choose another profile."/>
+          </Grid>
+        </Border>
+        <Grid Grid.Row="3" ColumnDefinitions="124,4*,4*,2*" Margin="14,0,14,9">
+          <TextBlock Classes="label" Text="Time / profile"/>
+          <TextBlock Grid.Column="1" Classes="label" Text="Heard"/>
+          <TextBlock Grid.Column="2" Classes="label" Text="Command"/>
+          <TextBlock Grid.Column="3" Classes="label" Text="Arguments"/>
+        </Grid>
+        <Border Grid.Row="4" Background="#0C121C" CornerRadius="10">
+          <Grid>
+            <TextBlock x:Name="EmptyLog" Classes="sub" Text="Recognized phrases will appear here." HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <ScrollViewer x:Name="LogScroll">
+              <StackPanel x:Name="LogRows"/>
+            </ScrollViewer>
+          </Grid>
+        </Border>
+      </Grid>
+      <Grid x:Name="BindingsPage" ColumnDefinitions="300,16,*" IsVisible="False">
+        <Grid RowDefinitions="Auto,Auto,*,Auto">
+          <TextBlock Classes="label" Text="Active profile"/>
+          <ComboBox Grid.Row="1" x:Name="BindingProfile" HorizontalAlignment="Stretch" Margin="0,7,0,14"/>
+          <ScrollViewer Grid.Row="2"><StackPanel x:Name="BindingRows" Spacing="6"/></ScrollViewer>
+          <Button Grid.Row="3" x:Name="AddBinding" Content="+  New binding" HorizontalAlignment="Stretch" Margin="0,10,0,0"/>
+        </Grid>
+        <Border Grid.Column="2" Classes="panel">
+          <ScrollViewer>
+            <StackPanel Spacing="11" Margin="0,0,7,0">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Classes="heading" Text="Binding"/>
+                <Button Grid.Column="1" x:Name="DeleteBinding" Classes="nav" Content="Delete"/>
+              </Grid>
+              <TextBlock Classes="sub" Text="Scripts read these values as Lua globals. A profile override takes precedence over the shared default."/>
+              <TextBlock Classes="label" Text="Lua variable"/>
+              <TextBox x:Name="VarName" Watermark="binding_quick_save_key"/>
+              <ComboBox x:Name="KindPicker" HorizontalAlignment="Stretch"/>
+              <TextBlock Classes="label" Text="Shared default"/>
+              <TextBox x:Name="DefaultValue" TextWrapping="Wrap" MinHeight="38"/>
+              <CheckBox x:Name="CustomToggle"/>
+              <TextBox x:Name="CustomValue" TextWrapping="Wrap" MinHeight="38" Watermark="Profile value"/>
+              <TextBlock x:Name="VarHint" Classes="sub"/>
+              <TextBlock x:Name="Usage" Classes="mono"/>
+              <Button x:Name="SaveBinding" Classes="primary" Content="Save binding"/>
+              <TextBlock x:Name="VarNotice" TextWrapping="Wrap"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+      </Grid>
+      <ScrollViewer x:Name="AgentsPage" IsVisible="False">
+        <StackPanel MaxWidth="880" Spacing="12" Margin="0,6">
+          <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+            <TextBlock Classes="heading" Text="Coding agents" VerticalAlignment="Center"/>
+            <Button x:Name="RefreshAgents" Grid.Column="1" Classes="nav" Content="Check again"/>
+            <Button x:Name="OpenAgentFolder" Grid.Column="2" Content="Open scripts folder"/>
+          </Grid>
+          <TextBlock x:Name="AgentFolder" Classes="mono" FontSize="13"/>
+          <TextBlock Classes="sub" Text="Launch an installed CLI in this folder. VoiceControl supplies AGENTS.md and app-state.json. Agents may send files to their provider. Review access before granting it."/>
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+            <Border Classes="panel">
+              <StackPanel Spacing="10">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Text="Codex CLI" FontWeight="SemiBold" FontSize="17"/>
+                  <TextBlock Grid.Column="1" x:Name="CodexStatus" FontSize="13" VerticalAlignment="Center"/>
+                </Grid>
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                  <Button x:Name="LaunchCodex" Classes="primary" Content="Launch Codex"/>
+                  <Button x:Name="CodexDocs" Classes="nav" Content="Setup guide ↗"/>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Classes="panel">
+              <StackPanel Spacing="10">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Text="Claude Code" FontWeight="SemiBold" FontSize="17"/>
+                  <TextBlock Grid.Column="1" x:Name="ClaudeStatus" FontSize="13" VerticalAlignment="Center"/>
+                </Grid>
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                  <Button x:Name="LaunchClaude" Classes="primary" Content="Launch Claude"/>
+                  <Button x:Name="ClaudeDocs" Classes="nav" Content="Setup guide ↗"/>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </Grid>
+          <TextBlock x:Name="AgentNotice" TextWrapping="Wrap" Foreground="#81E7CD" IsVisible="False"/>
+          <TextBlock FontSize="17" FontWeight="SemiBold" Text="Try a prompt" Margin="0,5,0,0"/>
+          <StackPanel x:Name="AgentPrompts" Spacing="7"/>
+          <TextBlock Classes="sub" Text="Use Sample mode while editing. Ask the agent to validate its changes, review its report, then choose Changes detected · Restart to apply. A restart clears Console history."/>
+        </StackPanel>
+      </ScrollViewer>
+      <ScrollViewer x:Name="ProfilesPage" IsVisible="False">
+        <StackPanel MaxWidth="720" Spacing="15" Margin="0,10">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Classes="heading" Text="Profiles"/>
+            <Button x:Name="ImportZip" Grid.Column="1" Content="Import profile"/>
+          </Grid>
+          <TextBlock Classes="sub" Text="Profiles share scripts and can override bindings. Clones and imports start inactive. Review imported scripts before activation."/>
+          <TextBlock x:Name="ArchiveNotice" TextWrapping="Wrap" IsVisible="False"/>
+          <StackPanel x:Name="ProfileRows" Spacing="8"/>
+          <Grid ColumnDefinitions="*,12,Auto">
+            <TextBox x:Name="ProfileName" MaxLength="40" Watermark="New profile name"/>
+            <Button Grid.Column="2" x:Name="AddProfile" Classes="primary" Content="Create profile"/>
+          </Grid>
+          <StackPanel Spacing="2">
+            <CheckBox x:Name="LeadingWords" Content="Allow words before commands in all profiles"/>
+            <TextBlock Classes="sub" Text="The longest command at the end wins. Both “this is quick save” and “don’t quick save” trigger Quick Save. Turn off to require the entire phrase."/>
+          </StackPanel>
+          <Border Classes="panel">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="label" Text="Shared scripts folder"/>
+                <TextBlock x:Name="FolderPath" Classes="mono"/>
+                <TextBlock Classes="sub" Text="Agents can read app-state.json and edit individual files in profiles/. See AGENTS.md for verification. Changing folders keeps existing files."/>
+              </StackPanel>
+              <Button Grid.Column="1" x:Name="ChangeFolder" Content="Change folder" VerticalAlignment="Center"/>
+            </Grid>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+      <ScrollViewer x:Name="ModelsPage" IsVisible="False">
+        <StackPanel MaxWidth="910" Spacing="14" Margin="0,10">
+          <TextBlock Classes="heading" Text="Local speech models"/>
+          <TextBlock x:Name="BenchmarkNotice" IsVisible="False" TextWrapping="Wrap" Foreground="#F6BD8E"/>
+          <TextBlock Classes="sub" Text="Choose one model for all profiles. Download once, then listen offline. Microphone audio stays in memory on this device."/>
+          <StackPanel x:Name="ModelRows" Spacing="9"/>
+          <ProgressBar x:Name="DownloadProgress" IsVisible="False" Maximum="1" Height="6" Foreground="#81E7CD"/>
+          <TextBlock Classes="sub" Text="Benchmark replays two clips 10 times after warm-up with listening paused. Results show average decode time, total CPU share, busiest GPU engine use, and peak worker memory. Shared GPU memory can overlap with RAM. Unavailable counters show n/a."/>
+        </StackPanel>
+      </ScrollViewer>
+      <ScrollViewer x:Name="GuidePage" IsVisible="False">
+        <StackPanel MaxWidth="740" Margin="0,10" Spacing="12">
+          <TextBlock Classes="heading" Text="Lua quick guide"/>
+          <TextBlock Classes="sub" Text="For easy testing, aim for fewer than 256 actions and 30 seconds per macro. Longer scripts are supported. Pause listening to cancel live execution. Only the spoken phrase is limited to five seconds."/>
+          <TextBlock TextWrapping="Wrap" Text="Start with a phrase like “Save to slot {slot:1-10}”. Speak a number from one through ten. Lua receives that number as args.slot. Use lowercase placeholder names. A plain {number} accepts 0 through 99."/>
+          <TextBlock Classes="mono" Text="local moves = args.slot - 1&#10;if moves > 0 then&#10;    tap(&quot;Down&quot;, moves)&#10;end"/>
+          <TextBlock Classes="sub" Text="Use local variables, if statements and for loops to build an action sequence. Dry run checks unsaved edits. Save the script and enable its switch for voice control."/>
+          <TextBlock Classes="sub" Text="Use platform to branch on Windows, macOS or Linux. For a full scripting reference, open the scripts folder and read AGENTS.md. Console logs matches in sample mode without evaluating any Lua."/>
+          <TextBlock Classes="sub" Text="Bindings are global to all scripts and follow your active profile. Use tap(binding_quick_save_key) for a key or sequence(binding_open_save_menu) for a series of actions."/>
+          <Button x:Name="ExampleButton" Content="Create a Save to slot draft"/>
+          <StackPanel x:Name="Reference" Spacing="8"/>
+          <TextBlock Classes="label" Text="Available keys"/>
+          <TextBlock Classes="sub" Text="A–Z, 0–9, F1–F12, Escape, Pause (F15 on macOS), Enter, Tab, Space, Backspace, Delete, Left, Right, Up, Down, Home, End, PageUp, PageDown, Ctrl, Shift, Alt, Meta."/>
+          <TextBlock Classes="sub" Text="Keep preview mode on while testing. Live actions go to the focused app. Pause listening to cancel. Only enable program launch for scripts you trust. Use an explicit shell executable for shell commands."/>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+    <Border Grid.Row="2" Background="#19212E" Padding="20,10">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto">
+        <Ellipse x:Name="Dot" Width="9" Height="9" Fill="#8190A5" Margin="0,0,9,0"/>
+        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0" Spacing="4">
+          <TextBlock x:Name="Status" Classes="sub" MaxLines="3" TextTrimming="CharacterEllipsis"/>
+          <Button x:Name="ApplyChanges" Classes="primary" IsVisible="False" Padding="12,6"
+                  ToolTip.Tip="Validate the saved library and restart VoiceControl. Console history will be cleared.">
+            <TextBlock Text="Changes detected · Restart to apply" TextWrapping="Wrap"/>
+          </Button>
+        </StackPanel>
+        <Button Grid.Column="2" x:Name="MicButton" Classes="nav" Content="Microphone" Margin="0,0,4,0">
+          <Button.Flyout>
+            <Flyout Placement="Top">
+              <StackPanel Width="390" Spacing="10">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Classes="label" Text="Microphone source" VerticalAlignment="Center"/>
+                  <Button Grid.Column="1" x:Name="RefreshInputs" Classes="nav" Content="Refresh"/>
+                </Grid>
+                <ComboBox x:Name="InputPicker" HorizontalAlignment="Stretch" MaxDropDownHeight="260"
+                          AutomationProperties.Name="Microphone source"/>
+                <CheckBox x:Name="ShowDrivers" Content="Show all audio drivers" IsVisible="False"/>
+                <TextBlock Classes="sub" x:Name="InputHelp"/>
+                <Button Classes="primary" x:Name="UseInput" Content="Use microphone" HorizontalAlignment="Stretch"/>
+              </StackPanel>
+            </Flyout>
+          </Button.Flyout>
+        </Button>
+        <Button Grid.Column="3" x:Name="OverlayButton" Classes="nav" Margin="0,0,8,0" Content="Overlay" ToolTip.Tip="Show matched voice commands over your game">
+          <Button.Flyout>
+            <Flyout Placement="Top">
+              <StackPanel Width="270" Spacing="8">
+                <CheckBox x:Name="OverlayToggle" Content="Show command overlay"/>
+                <TextBlock Classes="label" Text="Screen corner"/>
+                <ComboBox x:Name="CornerPicker" HorizontalAlignment="Stretch"/>
+                <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                  <TextBlock Classes="label" Text="Size"/>
+                  <TextBlock Grid.Column="1" Classes="mono" x:Name="OverlaySizeValue"/>
+                </Grid>
+                <Slider x:Name="OverlaySize" Minimum="75" Maximum="200" TickFrequency="5" SmallChange="5" LargeChange="25"
+                        IsSnapToTickEnabled="True" AutomationProperties.Name="Overlay size in percent"/>
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Classes="label" Text="Duration"/>
+                  <TextBlock Grid.Column="1" Classes="mono" x:Name="OverlayDurationValue"/>
+                </Grid>
+                <Slider x:Name="OverlayDuration" Minimum="1" Maximum="15" TickFrequency="0.5" SmallChange="0.5" LargeChange="1"
+                        IsSnapToTickEnabled="True" AutomationProperties.Name="Overlay duration in seconds"/>
+                <Button x:Name="PreviewOverlay" Content="Preview overlay" HorizontalAlignment="Stretch"/>
+              </StackPanel>
+            </Flyout>
+          </Button.Flyout>
+        </Button>
+        <Button Grid.Column="4" x:Name="CurrentModel" Classes="nav" Margin="0,0,10,0"/>
+        <ComboBox Grid.Column="5" x:Name="ModePicker" MinWidth="147" ToolTip.Tip="Sample logs recognition only. Preview plans Lua actions. Live sends input.">
+          <ComboBoxItem Content="Preview only"/>
+          <ComboBoxItem Content="Sample mode"/>
+          <ComboBoxItem Content="Live actions"/>
+        </ComboBox>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

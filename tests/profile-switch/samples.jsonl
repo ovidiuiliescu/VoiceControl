@@ -1,0 +1,10 @@
+{"file":"bryce-quick-save.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"Quick save","expected":{"command":"quick-save","args":{}}}
+{"file":"bryce-quick-load.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"Quick load","expected":{"command":"quick-load","args":{}}}
+{"file":"bryce-terminate-this-app.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"Terminate this app","expected":{"command":"terminate-this-app","args":{}}}
+{"file":"bryce-lock-this-device.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"Lock this device","expected":{"command":"lock-this-device","args":{}}}
+{"file":"../leading-words/bryce-pause.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"Pause","expected":{"command":"pause","args":{}}}
+{"file":"ljspeech-quick-save.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Quick save","expected":{"command":"quick-save","args":{}}}
+{"file":"ljspeech-quick-load.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Quick load","expected":{"command":"quick-load","args":{}}}
+{"file":"ljspeech-terminate-this-app.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Terminate this app","expected":{"command":"terminate-this-app","args":{}}}
+{"file":"ljspeech-lock-this-device.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Lock this device","expected":{"command":"lock-this-device","args":{}}}
+{"file":"../leading-words/ljspeech-pause.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Pause","expected":{"command":"pause","args":{}}}

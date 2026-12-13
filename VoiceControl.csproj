@@ -1,0 +1,68 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <Version>0.8.0</Version>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/ovidiuiliescu/VoiceControl</RepositoryUrl>
+    <RuntimeFrameworkVersion Condition="'$(SelfContained)' == 'true'">10.0.16</RuntimeFrameworkVersion>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="tests/**/*.cs" />
+    <InternalsVisibleTo Include="Layout" />
+    <InternalsVisibleTo Include="Regression" />
+    <EmbeddedResource Include="Assets/ScriptGuide.md" LogicalName="VoiceControl.ScriptGuide" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.22" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.22" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.22" />
+    <PackageReference Include="PortAudioSharp2" Version="1.0.6" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.23.2" />
+    <PackageReference Include="Vosk" Version="0.3.38" ExcludeAssets="build" />
+    <PackageReference Include="Whisper.net" Version="1.9.1" />
+    <PackageReference Include="Whisper.net.Runtime" Version="1.9.1" />
+    <PackageReference Include="Whisper.net.Runtime.Vulkan" Version="1.9.1" Condition="!$(RuntimeIdentifier.StartsWith('osx-'))" />
+    <PackageReference Include="NAudio.Core" Version="2.2.1" />
+    <None Update="tests/voice-samples/bryce/save-5.wav" Link="Assets/bryce.wav" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="tests/voice-samples/ljspeech/save-5.wav" Link="Assets/ljspeech.wav" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="tests/voice-samples/Voice-Samples-LICENSE.txt" Link="Assets/Voice-Samples-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <PackageReference Include="MoonSharp" Version="2.0.0" />
+    <PackageReference Include="Velopack" Version="1.2.161" />
+    <None Update="Assets/silero.onnx;Assets/Silero-LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="LICENSE;NOTICE;THIRD-PARTY-NOTICES.txt;licenses/*.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="docs/WindowsRuntime.md" Link="licenses/WindowsRuntime.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- Distribute the notices from the exact restored packages in the Windows build. -->
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == 'win-x64' and '$(SelfContained)' == 'true'">
+    <None Include="$(NuGetPackageRoot)microsoft.netcore.app.runtime.win-x64/$(RuntimeFrameworkVersion)/THIRD-PARTY-NOTICES.TXT"
+          Link="licenses/dotnet-Notices.txt" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(NuGetPackageRoot)microsoft.ml.onnxruntime/1.23.2/ThirdPartyNotices.txt"
+          Link="licenses/ONNX-Runtime-Notices.txt" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(NuGetPackageRoot)skiasharp.nativeassets.win32/2.88.9/THIRD-PARTY-NOTICES.txt"
+          Link="licenses/SkiaSharp-HarfBuzzSharp-Notices.txt" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(NuGetPackageRoot)system.numerics.tensors/9.0.0/THIRD-PARTY-NOTICES.TXT"
+          Link="licenses/Tensors-Notices.txt" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- Vosk's own targets select the build host instead of the publish target. -->
+  <PropertyGroup>
+    <VoskRid>$(RuntimeIdentifier)</VoskRid>
+    <VoskRid Condition="'$(VoskRid)' == ''">$(NETCoreSdkRuntimeIdentifier)</VoskRid>
+    <VoskRid Condition="$(VoskRid.StartsWith('osx-'))">osx-universal</VoskRid>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(NuGetPackageRoot)vosk/0.3.38/build/lib/$(VoskRid)/*" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="OnlyPublishTargetWhisperRuntime" AfterTargets="ComputeFilesToPublish" Condition="'$(RuntimeIdentifier)' != ''">
+    <PropertyGroup>
+      <WhisperRid>$(RuntimeIdentifier.Replace('osx-', 'macos-'))</WhisperRid>
+    </PropertyGroup>
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="!$(RuntimeIdentifier.StartsWith('win-')) and ('%(ResolvedFileToPublish.RelativePath)' == 'onnxruntime.dll' or '%(ResolvedFileToPublish.RelativePath)' == 'onnxruntime_providers_shared.dll')" />
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="$([System.String]::Copy('%(ResolvedFileToPublish.RelativePath)').StartsWith('runtimes')) and !$([System.String]::Copy('%(ResolvedFileToPublish.RelativePath)').Contains('$(WhisperRid)'))" />
+    </ItemGroup>
+  </Target>
+</Project>

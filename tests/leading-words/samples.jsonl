@@ -1,0 +1,4 @@
+{"file":"bryce-quick-save.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"This is quick save.","expected":{"args":{},"command":"quick-save"}}
+{"file":"ljspeech-quick-save.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"This is quick save.","expected":{"args":{},"command":"quick-save"}}
+{"file":"bryce-pause.wav","source":"synthetic","speaker":"bryce","language":"en-US","transcript":"Pause.","expected":{"args":{},"command":"pause"}}
+{"file":"ljspeech-pause.wav","source":"synthetic","speaker":"ljspeech","language":"en-US","transcript":"Pause.","expected":{"args":{},"command":"pause"}}

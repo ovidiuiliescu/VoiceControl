@@ -1,0 +1,104 @@
+VoiceControl | Third-party software, fonts and speech assets
+
+The project license applies to original VoiceControl work. The following
+components retain their own terms. License files are under licenses/ unless
+another path is given. LICENSE contains the Apache License, Version 2.0.
+The Windows installer includes additional notices from the restored runtime
+and native packages, identified below.
+
+Desktop and rendering
+---------------------
+Avalonia 11.3.22 (desktop, platform backends, Fluent theme and related
+assemblies). Copyright AvaloniaUI OÜ and The AvaloniaUI Project. MIT.
+Avalonia.txt | https://github.com/AvaloniaUI/Avalonia
+
+Inter typeface, embedded by Avalonia.Fonts.Inter. Copyright 2016 The Inter
+Project Authors. SIL Open Font License 1.1.
+Inter.txt | https://github.com/rsms/inter
+
+ANGLE Windows natives 2.1.25547.20250602. The ANGLE Project Authors.
+ANGLE.txt | https://github.com/AvaloniaUI/angle
+
+SkiaSharp 2.88.9 and HarfBuzzSharp 8.3.1.1, including native assets.
+Xamarin, Inc. and Microsoft Corporation. MIT and third-party terms.
+SkiaSharp-HarfBuzzSharp.txt and SkiaSharp-HarfBuzzSharp-Notices.txt
+https://github.com/mono/SkiaSharp
+
+MicroCom.Runtime 0.11.0. Nikita Tsukanov. MIT.
+MicroCom.txt | https://github.com/kekekeks/MicroCom
+
+Tmds.DBus.Protocol 0.21.3. Alp Toker, Tom Deseyn and contributors. MIT.
+Tmds.DBus.txt | https://github.com/tmds/Tmds.DBus
+
+Audio and recognition
+---------------------
+NAudio.Core 2.2.1. Mark Heath. MIT.
+NAudio.txt | https://github.com/naudio/NAudio
+
+PortAudioSharp2 and org.k2fsa.portaudio.runtime 1.0.6. Binding code
+copyright 2019 Benjamin N. Summerton. Apache-2.0.
+https://github.com/csukuangfj/PortAudioSharp2
+https://gitlab.com/define-private-public/Bassoon
+PortAudio V19.7.0. Ross Bencina and Phil Burk. See PortAudio.txt.
+https://github.com/PortAudio/portaudio
+
+Silero VAD. Copyright 2020-present Silero Team. MIT.
+Assets/Silero-LICENSE | https://github.com/snakers4/silero-vad
+
+Microsoft.ML.OnnxRuntime and managed bindings 1.23.2. Microsoft Corporation.
+MIT and third-party terms. ONNX-Runtime.txt and ONNX-Runtime-Notices.txt
+https://github.com/microsoft/onnxruntime
+
+Vosk 0.3.38. Alpha Cephei Inc. Apache-2.0.
+https://github.com/alphacep/vosk-api
+For the Kaldi and OpenFst notices see Kaldi.txt. For numerical libraries
+see OpenBLAS.txt, LAPACK.txt, CLAPACK.txt and libf2c.txt.
+https://github.com/alphacep/kaldi | https://www.netlib.org/clapack/
+https://github.com/OpenMathLib/OpenBLAS
+
+Windows x64 runtime files distributed with Vosk
+  libgcc_s_seh-1.dll and libstdc++-6.dll
+  Free Software Foundation, Inc. GPLv3 with GCC Runtime Library Exception 3.1.
+  See GPL-3.0.txt and GCC-Runtime-Exception.txt.
+  libwinpthread-1.dll
+  Copyright 2011 mingw-w64 project and other holders. See winpthreads.txt.
+  See WindowsRuntime.md for exact binary hashes, source archives, packaging
+  and patches. These are also available directly from the Debian archive:
+  https://archive.debian.org/debian/pool/main/g/gcc-8/gcc-8_8.3.0.orig.tar.gz
+  https://archive.debian.org/debian/pool/main/g/gcc-8/gcc-8_8.3.0-6.diff.gz
+  https://archive.debian.org/debian/pool/main/g/gcc-mingw-w64/gcc-mingw-w64_21.3~deb10u2.tar.xz
+  https://archive.debian.org/debian/pool/main/m/mingw-w64/mingw-w64_6.0.0.orig.tar.bz2
+  https://archive.debian.org/debian/pool/main/m/mingw-w64/mingw-w64_6.0.0-3.debian.tar.xz
+
+Whisper.net 1.9.1 and CPU, Vulkan and Metal runtime packages. MIT.
+Whisper.net.txt | https://github.com/sandrohanea/whisper.net
+whisper.cpp and ggml. The ggml authors. MIT.
+whisper.cpp.txt | https://github.com/ggml-org/whisper.cpp
+
+Optional speech models downloaded from their respective hosts
+  Vosk US English Small 0.15 and LGraph 0.22. Apache-2.0.
+  https://alphacephei.com/vosk/models
+  Whisper Tiny.en and Base.en. Copyright 2022 OpenAI. MIT. Whisper.txt
+  https://github.com/openai/whisper | https://huggingface.co/ggerganov/whisper.cpp
+
+Benchmark speech
+  Bryce and LJSpeech synthetic WAVs. CC0-1.0. See CC0-1.0.txt and
+  Assets/Voice-Samples-LICENSE.txt (tests/voice-samples/ in the source tree).
+  https://brycebeattie.com/files/tts/
+
+Scripting, runtime and installation
+-----------------------------------
+MoonSharp 2.0.0. Marco Mastropaolo. BSD terms and additional notices.
+MoonSharp.txt | https://github.com/moonsharp-devs/moonsharp
+
+.NET 10 runtime. .NET Foundation and contributors. MIT and third-party terms.
+dotnet.txt and dotnet-Notices.txt | https://github.com/dotnet/runtime
+Microsoft.Extensions.AI.Abstractions 10.2.0. MIT. Extensions.txt
+https://github.com/dotnet/extensions
+System.Numerics.Tensors 9.0.0. MIT. Tensors.txt and Tensors-Notices.txt
+https://github.com/dotnet/runtime
+
+Velopack 1.2.161. Caelan Sayler and Velopack Ltd. MIT.
+Velopack.txt | https://github.com/velopack/velopack
+The Windows setup program can obtain the Microsoft Visual C++ Redistributable
+from Microsoft if needed. That separate installation has Microsoft's terms.
