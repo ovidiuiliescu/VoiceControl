@@ -3,11 +3,11 @@
 
 <p align="center">
   <strong>Hands-free game controls with offline speech recognition.</strong><br>
-  Say “Save to slot five” and let a Lua script handle the menu.
+  Say “Quick save” and VoiceControl presses your game’s save key.
 </p>
 
 <p align="center">
-  <a href="docs/screenshots/overlay.png"><img src="docs/screenshots/overlay.png" width="513" alt="In-game overlay showing the matched command Save game and the argument slot = 5 in Sample mode"></a>
+  <a href="docs/screenshots/quick-save-in-game.png"><img src="docs/screenshots/quick-save-in-game.png" width="100%" alt="VoiceControl’s live overlay shows “quick save” in the upper right as the game confirms “Game saved.”"></a>
 </p>
 
 <p align="center">
@@ -52,6 +52,10 @@ sequence(binding_close_save_menu)
 If the menu opens on slot one, four presses of <kbd>↓</kbd> take you to slot five. Set the opening and closing sequences in **Bindings**. In the script editor, type `save to slot five` and select **Dry run** to check every key and delay. Save the script and enable it for your game.
 
 Turn on **Overlay** in the bottom bar to see the matched phrase and slot number while playing. Choose the screen corner, size and how long the message stays visible.
+
+<p align="center">
+  <a href="docs/screenshots/overlay.png"><img src="docs/screenshots/overlay.png" width="513" alt="In-game overlay showing the matched command Save game and the argument slot = 5 in Sample mode"></a>
+</p>
 
 ## Screenshots
 
