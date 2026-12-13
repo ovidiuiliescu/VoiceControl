@@ -3,7 +3,8 @@
 
 <p align="center">
   <strong>Hands-free game controls with offline speech recognition.</strong><br>
-  Say “Quick save” and VoiceControl presses your game’s save key.
+  Say “Quick save” and VoiceControl presses your game’s save key.<br>
+  Fully configurable voice commands with parameters, powered by Lua scripts.
 </p>
 
 <p align="center">
