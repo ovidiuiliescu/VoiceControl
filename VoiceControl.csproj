@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <Version>0.8.0</Version>
+    <Version>0.8.1</Version>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/ovidiuiliescu/VoiceControl</RepositoryUrl>
     <RuntimeFrameworkVersion Condition="'$(SelfContained)' == 'true'">10.0.16</RuntimeFrameworkVersion>

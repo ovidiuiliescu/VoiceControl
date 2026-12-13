@@ -14,6 +14,11 @@
     <Style Selector="TextBox"><Setter Property="Background" Value="#101621"/><Setter Property="BorderBrush" Value="#394354"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="6"/><Setter Property="Padding" Value="10,8"/></Style>
     <Style Selector="ComboBox"><Setter Property="CornerRadius" Value="7"/><Setter Property="Background" Value="#252F40"/></Style>
     <Style Selector="Border.panel"><Setter Property="CornerRadius" Value="12"/><Setter Property="Background" Value="#1B2330"/><Setter Property="Padding" Value="20"/></Style>
+    <Style Selector="Border.panel.recommended">
+      <Setter Property="Background" Value="#163033"/>
+      <Setter Property="BorderBrush" Value="#488F84"/>
+      <Setter Property="BorderThickness" Value="1"/>
+    </Style>
   </Window.Styles>
   <Grid RowDefinitions="Auto,*,Auto">
     <Border Padding="15,14" Background="#19212E">
@@ -223,12 +228,13 @@
       </ScrollViewer>
       <ScrollViewer x:Name="ModelsPage" IsVisible="False">
         <StackPanel MaxWidth="910" Spacing="14" Margin="0,10">
-          <TextBlock Classes="heading" Text="Local speech models"/>
+          <TextBlock x:Name="ModelsHeading" Classes="heading" Text="Local speech models"/>
           <TextBlock x:Name="BenchmarkNotice" IsVisible="False" TextWrapping="Wrap" Foreground="#F6BD8E"/>
           <TextBlock Classes="sub" Text="Choose one model for all profiles. Download once, then listen offline. Microphone audio stays in memory on this device."/>
           <StackPanel x:Name="ModelRows" Spacing="9"/>
           <ProgressBar x:Name="DownloadProgress" IsVisible="False" Maximum="1" Height="6" Foreground="#81E7CD"/>
-          <TextBlock Classes="sub" Text="Benchmark replays two clips 10 times after warm-up with listening paused. Results show average decode time, total CPU share, busiest GPU engine use, and peak worker memory. Shared GPU memory can overlap with RAM. Unavailable counters show n/a."/>
+          <TextBlock x:Name="FirstModelHelp" Classes="sub" Text="Listening starts after the download. Open Console to test a command without sending any keys."/>
+          <TextBlock x:Name="BenchmarkHelp" Classes="sub" Text="Benchmark replays two clips 10 times after warm-up with listening paused. Results show average decode time, total CPU share, busiest GPU engine use, and peak worker memory. Shared GPU memory can overlap with RAM. Unavailable counters show n/a."/>
         </StackPanel>
       </ScrollViewer>
       <ScrollViewer x:Name="GuidePage" IsVisible="False">

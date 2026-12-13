@@ -15,7 +15,7 @@ public sealed class Settings
     public string ScriptDirectory { get; set; } = ScriptFiles.DefaultFolder;
     [System.Text.Json.Serialization.JsonIgnore]
     public ScriptFiles Files => new(ScriptDirectory);
-    public string ModelId { get; set; } = SpeechModel.Catalog[0].Id;
+    public string ModelId { get; set; } = SpeechModel.Recommended.Id;
     public bool Gpu { get; set; }
     public Microphone? Microphone { get; set; }
     public Dictionary<string, BenchmarkResult> Benchmarks { get; set; } = [];

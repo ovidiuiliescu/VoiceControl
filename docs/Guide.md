@@ -103,6 +103,8 @@ Saved edits also take effect on startup or manual **Reload** independently of th
 
 ## Model selection and benchmarking
 
+With no speech models installed, VoiceControl opens **Models** and highlights **Vosk Small**. Choose **Download & use** to begin. Nothing downloads automatically. After setup, the app opens **Scripts** or, in Sample mode, **Console**.
+
 Vosk Small and LGraph use CPU recognition with a phrase vocabulary. Whisper Tiny.en and Base.en support CPU or accelerated processing. Choose a device, then **Use model** to change live recognition. **Benchmark** tests the chosen combination without making it active. Download the model first. Results persist locally. See [benchmark methodology](wiki/Benchmarks.md).
 
 Device settings, local script IDs and permissions, a profile cache, model files and measurements live under the platform's local application data directory in `VoiceControlData`. On Windows this is `%LOCALAPPDATA%\VoiceControlData`. Set `VOICECONTROL_HOME` to isolate application data. The scripts and profiles folder is configured independently.

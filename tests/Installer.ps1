@@ -1,6 +1,6 @@
 # Opt-in Windows integration test. Velopack temporarily registers shortcuts and
 # an uninstall entry for the current user, even with a custom install location.
-param([string]$Version = '0.8.0', [switch]$CheckWindow)
+param([string]$Version = '0.8.1', [switch]$CheckWindow)
 $ErrorActionPreference = 'Stop'
 if ($env:OS -ne 'Windows_NT' -or ![Environment]::Is64BitProcess) { throw 'Use 64-bit PowerShell on Windows.' }
 $repo = Split-Path -Parent $PSScriptRoot

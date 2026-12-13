@@ -25,7 +25,7 @@ VoiceControl listens for short English commands while you play, even when minimi
 
 **From source** · Run `dotnet run --project VoiceControl.csproj` from the repository root with the **.NET 10 SDK**.
 
-1. **Pick a model.** Open **Models → Vosk Small → Download & use**. Allow microphone access. Use **Microphone** in the bottom bar to choose a headset or another input.
+1. **Pick a model.** VoiceControl opens **Models** when you have no speech models installed. Choose **Download & use** next to **Start with Vosk Small** and allow microphone access. Use **Microphone** in the bottom bar to choose a headset or another input.
 2. **Try “Quick save”.** Open **Console**, choose **Gaming** under **Active profile** and wait for **Listening**. If paused, select **Start listening**. Speak for up to five seconds. In **Sample mode** you’ll see the match without running any Lua.
 3. **Check the keys.** Select **Preview only** in the bottom bar and say the command again. The default quick save key is <kbd>F5</kbd>. Change it in **Bindings** if your game uses a different key.
 4. **Play.** Choose **Live actions**, focus the game and try the command on a disposable save. Use **Pause listening** to stop listening or cancel a running macro.
@@ -74,7 +74,7 @@ Clone **Gaming** in **Profiles**, name the copy after your game and activate it.
 
 | Models | Agents |
 | :--- | :--- |
-| [![Vosk and Whisper models with device selectors and benchmark buttons](docs/screenshots/models.png)](docs/screenshots/models.png) | [![Codex and Claude launchers, example prompts and the restart notice](docs/screenshots/agents.png)](docs/screenshots/agents.png) |
+| [![First launch with Vosk Small highlighted and three alternative speech models](docs/screenshots/models.png)](docs/screenshots/models.png) | [![Codex and Claude launchers, example prompts and the restart notice](docs/screenshots/agents.png)](docs/screenshots/agents.png) |
 | Compare Vosk on CPU with Whisper on CPU or a supported GPU. | Launch Codex CLI or Claude Code in your scripts folder. |
 
 **Choosing a model?** Start with Vosk Small. To compare performance on your machine, select a device and press **Benchmark**. After warm-up, each of two clips runs ten times. Compare average decode time, CPU use, peak RAM and available GPU and VRAM readings. [How the benchmark works](docs/wiki/Benchmarks.md)

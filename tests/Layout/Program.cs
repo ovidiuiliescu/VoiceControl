@@ -248,6 +248,31 @@ if (args is [var pathToModel, "--listener-benchmark"])
     return;
 }
 bool screenshots = args is ["--screenshots"];
+if (args.Length == 0 || screenshots)
+{
+    var picker = new MainWindow(settings);
+    picker.Show();
+    Dispatcher.UIThread.RunJobs();
+    var downloads = picker.ModelRows.GetVisualDescendants().OfType<Button>()
+        .Where(b => b.Content as string == "Download & use" && b.IsEnabled).ToArray();
+    if (!picker.ModelsPage.IsVisible || !picker.ModelsNav.Classes.Contains("selected") ||
+        picker.ListenButton.IsVisible || !picker.FirstModelHelp.IsVisible || picker.BenchmarkHelp.IsVisible ||
+        downloads.Length != SpeechModel.Catalog.Length ||
+        downloads.Count(b => b.Classes.Contains("primary")) != 1 || !downloads[0].Classes.Contains("primary") ||
+        !picker.ModelRows.Children[0].GetVisualDescendants().OfType<TextBlock>()
+            .Any(t => t.Text == "Start with Vosk Small") || Directory.Exists(Path.Combine(scratch, "models")))
+        throw new Exception("Expected a Vosk Small recommendation and no automatic downloads.");
+    if (screenshots) Directory.CreateDirectory("docs/screenshots");
+    Render(picker, screenshots ? "docs/screenshots/models.png" : "bin/first-model.png");
+    picker.Width = 760;
+    picker.Height = 460;
+    Render(picker, "bin/first-model-small.png");
+    picker.ScriptsNav.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+    if (!picker.Library.IsVisible || !picker.ListenButton.IsVisible) throw new Exception("Model selection trapped navigation.");
+    picker.ListenButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+    if (!picker.ModelsPage.IsVisible) throw new Exception("Choose model did not return to Models.");
+    picker.Close();
+}
 if (screenshots)
 {
     var slot = settings.Files.Save(Settings.SlotExample(), null);
@@ -360,8 +385,6 @@ if (screenshots)
     SaveShot("profiles");
     ProfileAction(0, "Cancel");
     window.Height = 754;
-    ButtonClick("ModelsNav");
-    SaveShot("models");
     ButtonClick("GuideNav");
     window.Height = 1010;
     SaveShot("lua-guide");
@@ -568,9 +591,21 @@ if (args.Length == 0)
     Directory.CreateDirectory(Path.GetDirectoryName(sentinel)!);
     File.WriteAllText(sentinel, "");
     settings.Active = 0;
+    var returning = new MainWindow(settings);
+    returning.Show();
+    if (!returning.Library.IsVisible || returning.ModelsPage.IsVisible)
+        throw new Exception("Installed model should preserve Scripts startup.");
+    returning.ModelsNav.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+    if (returning.FirstModelHelp.IsVisible || !returning.BenchmarkHelp.IsVisible ||
+        !returning.ListenButton.IsVisible || !returning.ModelRows.GetVisualDescendants().OfType<Button>()
+            .Any(b => b.Content as string == "Benchmark" && b.IsEnabled))
+        throw new Exception("Installed model still shows first-run controls.");
+    returning.Close();
     settings.SampleMode = true;
     var recovery = new MainWindow(settings);
     recovery.Show();
+    if (!recovery.ConsolePage.IsVisible || recovery.ModelsPage.IsVisible)
+        throw new Exception("Installed model should preserve Sample mode startup.");
     void PickInput(int index)
     {
         recovery.MicButton.Flyout!.ShowAt(recovery.MicButton);

@@ -8,6 +8,8 @@ public sealed record SpeechModel(string Id, string Title, string Detail, string 
     public bool IsVosk => Id.StartsWith("vosk-");
     public string Location => Path.Combine(Settings.Home, "models", Id);
     public bool Installed => IsVosk ? File.Exists(Path.Combine(Location, "am", "final.mdl")) : File.Exists(Location);
+    public static SpeechModel Recommended => Catalog[0];
+    public static bool AnyInstalled => Catalog.Any(model => model.Installed);
 
     const string VoskUrl = "https://alphacephei.com/vosk/models/";
     const string WhisperUrl = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-";

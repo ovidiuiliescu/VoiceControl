@@ -192,7 +192,7 @@ public partial class MainWindow : Window
         RefreshProfiles();
         SelectScript(FirstOrBlank());
         Notice(settings.ScriptWarnings);
-        Page(settings.SampleMode ? 4 : 0);
+        Page(SpeechModel.AnyInstalled ? (settings.SampleMode ? 4 : 0) : 2);
         Opened += (_, _) =>
         {
             var screen = Screens.ScreenFromWindow(this);
@@ -237,6 +237,7 @@ public partial class MainWindow : Window
             nav[i].Classes.Set("selected", index == i);
         }
         if (index == 2) RefreshModels();
+        UpdateListenButtonVisibility();
         if (index == 1) RefreshProfiles();
         if (index == 5 && !HasBindingDraft()) EditBinding(currentBinding ?? settings.Bindings.FirstOrDefault());
         if (index == 6) RefreshAgentsPage();
@@ -444,6 +445,10 @@ public partial class MainWindow : Window
         catch (Exception ex) { listening?.Cancel(); Report(ex.Message); }
     }
 
+    // On the model picker itself there is no need for a second "Choose model" link.
+    void UpdateListenButtonVisibility() =>
+        ListenButton.IsVisible = !ModelsPage.IsVisible || download != null || benchmarking != null || Model.Installed;
+
     void Restart()
     {
         if (closed) return;
@@ -452,7 +457,8 @@ public partial class MainWindow : Window
         listening = null;
         var active = settings.Scripts.Where(s => settings.Current.Enabled.Contains(s.Id)).ToArray();
         RefreshConsolePhrases(active);
-        CurrentModel.Content = Model.Title + (settings.Gpu ? " · GPU" : " · CPU");
+        CurrentModel.Content = Model.Installed ? Model.Title + (settings.Gpu ? " · GPU" : " · CPU") : "No model";
+        UpdateListenButtonVisibility();
         Dot.Fill = Brush("#8190A5");
         if (benchmarking != null) { ListenButton.Content = "Cancel test"; return; }
         ListenButton.Content = download != null ? "Cancel download" : Model.Installed ? "Start listening" : "Choose model";
@@ -636,9 +642,14 @@ public partial class MainWindow : Window
 
     void RefreshModels()
     {
+        bool firstModel = !SpeechModel.AnyInstalled;
+        ModelsHeading.Text = firstModel ? "Choose your first speech model" : "Local speech models";
+        FirstModelHelp.IsVisible = firstModel;
+        BenchmarkHelp.IsVisible = !firstModel;
         ModelRows.Children.Clear();
         foreach (var model in SpeechModel.Catalog)
         {
+            bool recommended = firstModel && model == SpeechModel.Recommended;
             bool gpu = devices.GetValueOrDefault(model.Id, Model == model && settings.Gpu);
             bool current = Model == model && model.Installed && gpu == settings.Gpu;
             bool ready = download == null && benchmarking == null;
@@ -656,11 +667,11 @@ public partial class MainWindow : Window
                 current = Model == model && model.Installed && gpu == settings.Gpu;
                 use.Content = current ? "Selected" : model.Installed ? "Use model" : "Download & use";
                 use.IsEnabled = !current && ready;
-                use.Classes.Set("primary", !current);
+                use.Classes.Set("primary", !current && (!firstModel || recommended));
             };
             var test = new Button { Content = "Benchmark", IsEnabled = ready && model.Installed };
             test.Click += async (_, _) => await RunBenchmark(model, gpu);
-            if (!current) use.Classes.Add("primary");
+            if (!current && (!firstModel || recommended)) use.Classes.Add("primary");
             use.Click += async (_, _) =>
             {
                 if (!model.Installed)
@@ -695,14 +706,16 @@ public partial class MainWindow : Window
                 paused = false;
                 RefreshModels();
                 Persist();
-                Page(0);
+                Page(settings.SampleMode ? 4 : 0);
             };
             var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
             actions.Children.Add(device);
-            actions.Children.Add(test);
+            if (!firstModel) actions.Children.Add(test);
             actions.Children.Add(use);
             var panel = new StackPanel { Spacing = 10 };
-            panel.Children.Add(Row(model.Title, model.Detail, actions));
+            var row = Row(recommended ? $"Start with {model.Title}" : model.Title, model.Detail, actions);
+            if (recommended) row.Classes.Add("recommended");
+            panel.Children.Add(row);
             bool header = false;
             foreach (var key in new[] { Benchmark.ResultKey(model, false), Benchmark.ResultKey(model, true) })
             {
