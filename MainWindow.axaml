@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     x:Class="VoiceControl.MainWindow" Title="VoiceControl" Width="1060" Height="754" MinWidth="760" MinHeight="460"
+    Icon="avares://VoiceControl/Assets/VoiceControl.png"
     WindowStartupLocation="CenterScreen" Background="#11161F" Foreground="#F1F4FA" FontSize="14">
   <Window.Styles>
     <Style Selector="TextBlock.sub"><Setter Property="Foreground" Value="#A7B5C9"/><Setter Property="FontSize" Value="13"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
@@ -24,7 +25,8 @@
     <Border Padding="15,14" Background="#19212E">
       <Grid ColumnDefinitions="Auto,*,Auto">
         <StackPanel Orientation="Horizontal" Spacing="11" VerticalAlignment="Center">
-          <PathIcon Width="30" Height="30" Foreground="#81E7CD" Data="M0,11 H3 V19 H0 Z M6,5 H9 V25 H6 Z M12,0 H15 V30 H12 Z M18,7 H21 V23 H18 Z M24,10 H27 V20 H24 Z"/>
+          <Image x:Name="BrandLogo" Width="34" Height="34" Source="avares://VoiceControl/Assets/VoiceControl.png"
+                 RenderOptions.BitmapInterpolationMode="HighQuality"/>
           <TextBlock Text="VoiceControl" VerticalAlignment="Center" FontSize="20" FontWeight="SemiBold"/>
         </StackPanel>
         <Viewbox Grid.Column="1" StretchDirection="DownOnly" Margin="6,0">
@@ -34,7 +36,14 @@
           <Button Classes="nav" x:Name="ProfilesNav" Content="Profiles"/>
           <Button Classes="nav" x:Name="ModelsNav" Content="Models"/>
           <Button Classes="nav" x:Name="ConsoleNav" Content="Console" ToolTip.Tip="Enter sample mode and log recognition without running Lua"/>
-          <Button Classes="nav" x:Name="AgentsNav" Content="Agents"/>
+          <Button Classes="nav" x:Name="AgentsNav" AutomationProperties.Name="Agents"
+                  ToolTip.Tip="Use Codex or Claude to create game profiles and voice commands">
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <PathIcon Width="15" Height="15" Foreground="#FFD16B" VerticalAlignment="Center"
+                        Data="M10 0 Q11 7.8 19 9 Q11 10.2 10 18 Q9 10.2 1 9 Q9 7.8 10 0 Z M17 0 Q17.5 2.5 20 3 Q17.5 3.5 17 6 Q16.5 3.5 14 3 Q16.5 2.5 17 0 Z"/>
+              <TextBlock Text="Agents" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
           <Button Classes="nav" x:Name="GuideNav" Content="Lua guide"/>
         </StackPanel>
         </Viewbox>

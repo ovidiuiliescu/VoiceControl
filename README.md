@@ -1,3 +1,4 @@
+<p align="center"><img src="Assets/VoiceControl.svg" width="80" alt=""></p>
 <h1 align="center">VoiceControl</h1>
 
 <p align="center">

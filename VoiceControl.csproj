@@ -2,7 +2,8 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <Version>0.8.1</Version>
+    <Version>0.8.2</Version>
+    <ApplicationIcon>Assets/VoiceControl.ico</ApplicationIcon>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/ovidiuiliescu/VoiceControl</RepositoryUrl>
     <RuntimeFrameworkVersion Condition="'$(SelfContained)' == 'true'">10.0.16</RuntimeFrameworkVersion>
@@ -14,6 +15,7 @@
   <ItemGroup>
     <Compile Remove="tests/**/*.cs" />
     <InternalsVisibleTo Include="Layout" />
+    <AvaloniaResource Include="Assets/VoiceControl.png" />
     <InternalsVisibleTo Include="Regression" />
     <EmbeddedResource Include="Assets/ScriptGuide.md" LogicalName="VoiceControl.ScriptGuide" />
     <PackageReference Include="Avalonia.Desktop" Version="11.3.22" />

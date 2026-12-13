@@ -1,4 +1,4 @@
-param([string]$Version = '0.8.1')
+param([string]$Version = '0.8.2')
 $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
 try {
@@ -25,7 +25,7 @@ try {
         'Assets/Silero-LICENSE', 'Assets/Voice-Samples-LICENSE.txt', 'Assets/bryce.wav', 'Assets/ljspeech.wav') {
         if (!(Get-Item -LiteralPath "$publish/$file").Length) { throw "Missing or empty file in release: $file" }
     }
-    & "$tools/vpk.exe" pack --packId VoiceControl --packTitle VoiceControl --packVersion $Version --packDir $publish --mainExe VoiceControl.exe --runtime win-x64 --framework vcredist143-x64 --outputDir $packages
+    & "$tools/vpk.exe" pack --packId VoiceControl --packTitle VoiceControl --packVersion $Version --packDir $publish --mainExe VoiceControl.exe --icon "$PSScriptRoot/Assets/VoiceControl.ico" --runtime win-x64 --framework vcredist143-x64 --outputDir $packages
     if ($LASTEXITCODE) { throw 'Packaging failed.' }
     $release = New-Item -ItemType Directory -Force Releases
     $setup = Get-ChildItem -LiteralPath $packages -Filter '*-Setup.exe' -File
